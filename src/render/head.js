@@ -24,7 +24,7 @@ export function personJsonLd(ctx) {
     jobTitle: 'AI Undergraduate',
     description: ctx.data.site.description,
     email: `mailto:${profile.email}`,
-    sameAs: [profile.linkedin, profile.github],
+    sameAs: [profile.linkedin, profile.github, profile.huggingFace],
     knowsAbout: profile.focusAreas,
     affiliation: {
       '@type': 'CollegeOrUniversity',

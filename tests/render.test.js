@@ -73,7 +73,7 @@ test('hero stats are derived from the data', () => {
 });
 
 test('progress bar only appears once every step state is confirmed', () => {
-  assert.equal(stepProgress(data.nowBuilding.steps), null);
+  assert.equal(stepProgress([{ label: 'Unconfirmed step', state: TO_CONFIRM }]), null);
   const steps = [
     { label: 'a', state: 'done' },
     { label: 'b', state: 'active' },
@@ -93,7 +93,11 @@ test('JSON-LD cannot break out of its script tag', () => {
 });
 
 test('demo button appears only when demoLive and a URL are set', () => {
-  assert.ok(!page.includes('Try the live demo'));
+  assert.ok(
+    !renderSections(
+      createContext({ ...data, nowBuilding: { ...data.nowBuilding, demoLive: false } }),
+    ).includes('Try the live demo'),
+  );
   const live = createContext({
     ...data,
     nowBuilding: {

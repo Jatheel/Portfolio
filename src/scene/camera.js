@@ -30,11 +30,12 @@ const MOBILE = {
 /**
  * Interpolated pose between two layouts.
  * @param {string} a @param {string} b @param {number} t @param {boolean} narrow
+ * @param {Pose | null} [heroPose]
  */
-export function poseBetween(a, b, t, narrow) {
+export function poseBetween(a, b, t, narrow, heroPose = null) {
   const table = narrow ? MOBILE : DESKTOP;
-  const pa = table[a] ?? table.board;
-  const pb = table[b] ?? table.board;
+  const pa = a === 'chip' && heroPose ? heroPose : (table[a] ?? table.board);
+  const pb = b === 'chip' && heroPose ? heroPose : (table[b] ?? table.board);
   /** @param {number[]} u @param {number[]} v */
   const mix = (u, v) => u.map((x, i) => x + (v[i] - x) * t);
   return { pos: mix(pa.pos, pb.pos), look: mix(pa.look, pb.look) };

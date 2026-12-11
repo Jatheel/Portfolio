@@ -3,7 +3,7 @@
  * Lazy entry for the 3D background: a circuit board that rewires into a neural network as
  * the page scrolls. Loaded only after first paint, only when WebGL2 exists.
  */
-import { WebGLRenderer, Scene, PerspectiveCamera, Group } from 'three';
+import { WebGLRenderer, Scene, PerspectiveCamera, Group, Vector3 } from 'three';
 import { layoutBuilders } from './layouts.js';
 import { createNodes } from './nodes.js';
 import { createPulses } from './pulses.js';
@@ -80,6 +80,17 @@ export async function createScene(o) {
   let shownEdges = null;
   const hiTarget = new Float32Array(n);
   const pointer = { x: 0, y: 0, rx: 0, ry: 0 };
+  const heroChip = document.querySelector('.hero__chip');
+  const heroLogo = heroChip?.lastElementChild;
+  const floatingLogo = heroLogo?.cloneNode(true);
+  const logoLayer = document.createElement('div');
+  logoLayer.className = 'scene-logo';
+  logoLayer.setAttribute('aria-hidden', 'true');
+  if (floatingLogo) logoLayer.append(floatingLogo);
+  const logoPosition = new Vector3();
+  const logoEdge = new Vector3();
+  /** @type {import('./camera.js').Pose | null} */
+  let heroPose = null;
 
   function resize() {
     const w = window.innerWidth;
@@ -87,10 +98,21 @@ export async function createScene(o) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (heroChip) {
+      const rect = heroChip.getBoundingClientRect();
+      const scale = rect.width / ((8 * 500) / 192);
+      const x = (w / 2 - rect.left - rect.width / 2) / scale;
+      const y = (rect.top + window.scrollY + rect.height / 2 - h / 2) / scale;
+      heroPose = {
+        pos: [x, y, h / (2 * scale * Math.tan(Math.PI / 8))],
+        look: [x, y, 0],
+      };
+    }
     requestRender();
   }
   resize();
   window.addEventListener('resize', resize);
+  if (heroChip && 'ResizeObserver' in window) new ResizeObserver(resize).observe(heroChip);
 
   if (!quality.mobile) {
     window.addEventListener('pointermove', (e) => {
@@ -177,7 +199,7 @@ export async function createScene(o) {
     nodes.hiEdges.visible = hiOpacity > 0.01;
 
     const narrow = window.innerWidth < 768 || camera.aspect < 0.9;
-    const pose = poseBetween(a, b, t, narrow);
+    const pose = poseBetween(a, b, t, narrow, heroPose);
     camera.position.set(pose.pos[0], pose.pos[1], pose.pos[2]);
     camera.lookAt(pose.look[0], pose.look[1], pose.look[2]);
     pointer.rx += (pointer.y * MAX_TILT - pointer.rx) * Math.min(1, dt * 3);
@@ -185,6 +207,22 @@ export async function createScene(o) {
     group.rotation.set(pointer.rx, pointer.ry, 0);
 
     renderer.render(scene, camera);
+    if (heroChip && floatingLogo) {
+      const progress = Math.min(1, Math.max(0, s));
+      const morph = easeMorph(progress);
+      // Follow the chip centre into the first IC on the circuit board.
+      logoPosition.set(-10 * morph, 4 * morph, 0).applyMatrix4(group.matrixWorld);
+      logoEdge.copy(logoPosition);
+      logoEdge.x += ((8 * 500) / 192) * 0.22;
+      logoPosition.project(camera);
+      logoEdge.project(camera);
+      const x = ((logoPosition.x + 1) * window.innerWidth) / 2;
+      const y = ((1 - logoPosition.y) * window.innerHeight) / 2;
+      logoLayer.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      logoLayer.style.width = `${(Math.abs(logoEdge.x - logoPosition.x) * window.innerWidth) / 2}px`;
+      logoLayer.style.opacity = String(1 - morph);
+      logoLayer.hidden = progress >= 1;
+    }
   }
 
   const frameBudget = quality.mobile || quality.lowPower ? 1000 / 31 : 1000 / 61;
@@ -216,6 +254,8 @@ export async function createScene(o) {
     e.preventDefault();
     running = false;
     stop();
+    logoLayer.remove();
+    heroChip?.classList.remove('has-scene-logo');
     o.onFail();
   });
 
@@ -224,6 +264,10 @@ export async function createScene(o) {
   await renderer.compileAsync(scene, camera);
   await yieldToMain();
   frame(0, 0);
+  if (floatingLogo) {
+    document.body.append(logoLayer);
+    heroChip?.classList.add('has-scene-logo');
+  }
   canvas.classList.add('is-ready');
   start();
 

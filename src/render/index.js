@@ -9,7 +9,6 @@ import { renderProjects } from './projects.js';
 import { renderExperience } from './experience.js';
 import { renderLeadership } from './leadership.js';
 import { renderSkills } from './skills.js';
-import { renderLab } from './lab.js';
 import { renderContact } from './contact.js';
 import { renderHead, renderSitemap, renderRobots, siteUrl } from './head.js';
 
@@ -48,9 +47,8 @@ export const NAV = [
   ['about', 'About'],
   ['now', 'Now'],
   ['projects', 'Projects'],
-  ['experience', 'Teaching'],
+  ['experience', 'Experience'],
   ['skills', 'Skills'],
-  ['lab', 'Lab'],
   ['contact', 'Contact'],
 ];
 
@@ -80,7 +78,6 @@ export function renderSections(ctx) {
     renderExperience(ctx),
     renderLeadership(ctx),
     renderSkills(ctx),
-    renderLab(ctx),
     renderContact(ctx),
   ].join('\n');
 }

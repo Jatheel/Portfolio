@@ -14,10 +14,10 @@ export const profile = {
   title: 'AI Undergraduate · Computer Vision · LLM Applications · Robotics',
   roles: ['computer-vision models', 'LLM + RAG assistants', 'FastAPI backends', 'Arduino robotics'],
   intro:
-    'Third-year AI undergraduate at the University of Moratuwa. I build computer-vision models, LLM-powered tools and the APIs behind them — and I teach beginners to build robots with Arduino.',
+    'Third-year AI undergraduate at the University of Moratuwa. I build computer-vision models and use LangGraph and LangChain to create assistants that answer questions from source documents. I also teach Arduino robotics.',
   about: [
     "I'm studying for a BSc (Hons) in Artificial Intelligence at the University of Moratuwa's Faculty of Information Technology. I like taking an idea all the way from research and architecture to a working app with an API and an interface.",
-    'My current focus is computer vision: CircuitCoach AI, a detector that recognises electronic components and explains what they do. Alongside that I build LLM applications with retrieval and structured outputs, and I teach Arduino robotics at Wisdom Campus.',
+    'My current focus is computer vision: CircuitCoach AI, a detector that recognises electronic components and explains what they do. During my internship on TilliT, I used LangGraph and LangChain to build an assistant that retrieves rules from YAML specifications, and I teach Arduino robotics at Wisdom Campus.',
   ],
   focusAreas: [
     'Large language models',
@@ -27,11 +27,11 @@ export const profile = {
   ],
   // Options: "Mannar, Sri Lanka" / "Moratuwa, Sri Lanka" / "Sri Lanka"
   location: TO_CONFIRM,
-  availability: 'Open to AI/ML, computer vision and robotics internships',
   email: 'jatheelmhd11@gmail.com',
   phone: '076 057 3227',
   showPhone: false,
   linkedin: 'https://linkedin.com/in/jatheelmhd',
+  huggingFace: 'https://huggingface.co/JatheelMHD',
   github: 'https://github.com/Jatheel',
   // Image id in public/img/; until then a monogram avatar is drawn.
   photo: TO_CONFIRM,
@@ -57,18 +57,18 @@ export const nowBuilding = {
   dataset: { name: 'ElectroCom61', images: 2121, classes: 61, licence: 'CC BY 4.0' },
   /** @type {import('./types.js').Step[]} */
   steps: [
-    { label: 'Dataset audit and leak-free re-split (ElectroCom61)', state: TO_CONFIRM },
-    { label: 'Train YOLO26n detector', state: TO_CONFIRM },
-    { label: 'Evaluate: per-class precision/recall, mAP, failure review', state: TO_CONFIRM },
-    { label: 'Publish model on Hugging Face', state: TO_CONFIRM },
-    { label: 'Web demo on Hugging Face Spaces', state: TO_CONFIRM },
-    { label: 'Phone-photo test set (real-world score)', state: TO_CONFIRM },
-    { label: 'Android app with on-device detection', state: TO_CONFIRM, optional: true },
+    { label: 'Dataset audit and leak-free re-split (ElectroCom61)', state: 'done' },
+    { label: 'Train YOLO26n detector', state: 'done' },
+    { label: 'Evaluate: per-class precision/recall, mAP, failure review', state: 'done' },
+    { label: 'Publish model on Hugging Face', state: 'done' },
+    { label: 'Web demo on Hugging Face Spaces', state: 'done' },
+    { label: 'Phone-photo test set (real-world score)', state: 'todo' },
+    { label: 'Android app with on-device detection', state: 'todo', optional: true },
   ],
-  demoLive: false,
-  demoUrl: TO_CONFIRM,
-  modelUrl: TO_CONFIRM,
-  repoUrl: TO_CONFIRM,
+  demoLive: true,
+  demoUrl: 'https://huggingface.co/spaces/JatheelMHD/circuitcoach-demo',
+  modelUrl: 'https://huggingface.co/JatheelMHD/circuitcoach-yolo26n',
+  repoUrl: 'https://github.com/Jatheel/circuitcoach-ai',
 };
 
 /** @type {Project[]} */
@@ -83,12 +83,26 @@ export const projects = [
     period: 'Nov 2026 – present',
     summary:
       'A computer-vision assistant that detects electronic and robotics components in a photo and explains what each one does, built for students learning Arduino and robotics.',
-    tech: ['Python', 'PyTorch', 'Ultralytics YOLO26n', 'Hugging Face', 'Gradio', 'Kaggle GPU'],
-    links: [],
+    tech: [
+      'Python',
+      'PyTorch',
+      'Ultralytics YOLO26n',
+      'Hugging Face',
+      'ONNX Runtime Web',
+      'Kaggle GPU',
+    ],
+    links: [
+      { label: 'Try the demo', url: nowBuilding.demoUrl },
+      { label: 'Model on Hugging Face', url: nowBuilding.modelUrl },
+      { label: 'GitHub', url: nowBuilding.repoUrl },
+    ],
+    metrics: [
+      { name: 'mAP@0.50', value: '95.78%', measuredOn: '230 held-out ElectroCom61 images' },
+    ],
     caseStudy: {
       problem:
         "Beginners often have a box of parts they can't name. CircuitCoach answers the first question a learner asks — 'what is this part?' — and then explains it.",
-      role: 'Solo project: dataset preparation, training, evaluation, publishing and demo.',
+      role: TO_CONFIRM,
       approach: [
         'Public ElectroCom61 dataset (2,121 images, 61 classes, CC BY 4.0)',
         'Label checks, duplicate and near-duplicate removal, then a 75/15/10 re-split by duplicate group so near-identical photos never cross the train/test line',
@@ -99,7 +113,6 @@ export const projects = [
       limitations: [
         'All training photos come from one lab, so accuracy on other desks will be lower',
         'Recognises components only — it does not check circuits, wiring or electrical safety',
-        'No published metrics yet',
       ],
       next: [
         'Phone-photo test set to measure the real-world gap',
@@ -110,34 +123,67 @@ export const projects = [
     },
   },
   {
-    id: 'smartdesk',
-    title: 'SmartDesk',
-    subtitle: 'AI-assisted productivity and focus assistant for developers',
+    id: 'lankatour-ai',
+    title: 'LankaTour AI',
+    subtitle: 'Sri Lankan tourism demand forecasting',
     status: 'completed',
-    category: 'genai',
+    category: 'ml',
     featured: true,
-    period: '2026',
+    period: TO_CONFIRM,
     summary:
-      'Collects developer activity signals, merges them into one timeline and turns focus and idle patterns into recommendations and reports.',
-    // Any other technologies actually used are still to be confirmed.
-    tech: ['Python', 'FastAPI', TO_CONFIRM],
-    links: [{ label: 'Source on GitHub', url: TO_CONFIRM }],
-    open: { team: TO_CONFIRM, ide: TO_CONFIRM, localOnlyProcessing: TO_CONFIRM },
+      'Explore monthly tourist arrivals and one-month-ahead forecasts for 20 major source markets.',
+    tech: ['Streamlit', 'CatBoost', 'Python'],
+    links: [
+      { label: 'Try the dashboard', url: 'https://lankatour.streamlit.app/' },
+      {
+        label: 'Dataset on Hugging Face',
+        url: 'https://huggingface.co/datasets/JatheelMHD/sri-lanka-tourist-arrivals-2018-2026',
+      },
+      {
+        label: 'Dataset on GitHub',
+        url: 'https://github.com/Jatheel/ml-prediction/blob/main/data/processed/tourism_monthly.csv',
+      },
+    ],
     caseStudy: {
-      problem: 'Developers lose focus to context switching and long sessions without realising it.',
-      role: 'Designed and built the system end to end.',
+      problem: 'How does seasonal demand vary across source markets?',
+      role: 'Individual academic project.',
       approach: [
-        'Collectors for keyboard, mouse, active application, window switching and idle events',
-        'A merging layer that finalises timestamps and combines all signals into one chronological activity stream',
-        'An IDE extension',
-        'A rule-based recommendation engine',
-        'A report generator summarising sessions',
-        'System design grounded in research on productivity and human–computer interaction',
+        'Prepared 20,458 market-month observations from nine Sri Lanka Tourism Development Authority workbooks. All 107 monthly totals reconcile with the source reports.',
+        'Compared nine forecasting approaches and combined CatBoost with a seasonal-growth baseline.',
       ],
-      limitations: [
-        'Recommendations are rule-based heuristics, not a validated measure of focus or fatigue',
+      limitations: ['Forecasts assume the previous monthly arrival totals are available.'],
+      next: [],
+    },
+  },
+  {
+    id: 'secure-file-sharing',
+    title: 'Secure Cloud File Sharing with Tamper-Evident Audit Log',
+    subtitle: 'Full-stack file sharing with access control and a hash-linked audit log',
+    status: 'completed',
+    category: 'fullstack',
+    featured: true,
+    period: TO_CONFIRM,
+    summary:
+      'A beta file-sharing prototype with role-based access, expiring share links, instant revocation and a SHA-256 hash-linked audit log that makes tampering detectable.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'bcrypt', 'SHA-256'],
+    links: [
+      { label: 'Try the beta', url: 'https://secure-cloud-file-sharing.vercel.app' },
+      { label: 'GitHub', url: 'https://github.com/Jatheel/secure-cloud-file-sharing' },
+    ],
+    // "Secure" in the title is the project's name; the repo link is its evidence.
+    evidence: [{ claim: 'secure', url: 'https://github.com/Jatheel/secure-cloud-file-sharing' }],
+    caseStudy: {
+      problem:
+        'Shared files need clear control over who can access them and a record nobody can quietly edit.',
+      role: TO_CONFIRM,
+      approach: [
+        'Hash-linked audit records for every upload, share, download and revocation',
+        'Token-based sharing with optional expiry and recipient-only downloads',
+        "Client-side SHA-256 check so recipients can confirm a file wasn't altered",
+        'JWT auth, bcrypt hashing, role-based access control and admin approval of new accounts',
       ],
-      next: ['User controls for what is collected', 'Evaluation with real users'],
+      limitations: ['Centralised, hash-linked log — not a decentralised blockchain'],
+      next: [TO_CONFIRM],
     },
   },
   {
@@ -170,7 +216,7 @@ export const projects = [
     caseStudy: {
       problem:
         'Finding the right alternative documents and conditions in long YAML rule sets is slow and error-prone.',
-      role: 'Designed and built the agent, retrieval tools, API and interface.',
+      role: 'Researched and developed the YAML assistant during my AI engineering internship on TilliT.',
       approach: [
         'LangGraph tool-using agent with a bounded iteration loop',
         'Deterministic YAML lookup for exact rule keys plus embedding search (all-MiniLM-L6-v2 + ChromaDB) for vague questions',
@@ -203,30 +249,94 @@ export const projects = [
     },
   },
   {
-    id: 'secure-file-sharing',
-    title: 'Secure Cloud File Sharing with Tamper-Evident Audit Log',
-    subtitle: 'Full-stack file sharing with access control and a hash-linked audit log',
+    id: 'smartdesk',
+    title: 'SmartDesk',
+    subtitle: 'AI-assisted productivity and focus assistant for developers',
     status: 'completed',
-    category: 'fullstack',
-    period: TO_CONFIRM,
+    category: 'genai',
+    featured: false,
+    period: '2026',
     summary:
-      'A full-stack file-sharing platform with role-based access, expiring share links, instant revocation and a SHA-256 hash-linked audit log that makes tampering detectable.',
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'bcrypt', 'SHA-256'],
+      'Collects developer activity signals, merges them into one timeline and turns focus and idle patterns into recommendations and reports.',
+    // Any other technologies actually used are still to be confirmed.
+    tech: ['Python', 'FastAPI', 'Electron', 'React', 'TypeScript'],
     links: [{ label: 'Source on GitHub', url: TO_CONFIRM }],
-    // "Secure" in the title is the project's name; the repo link is its evidence.
-    evidence: [{ claim: 'secure', url: TO_CONFIRM }],
+    open: { team: TO_CONFIRM, ide: TO_CONFIRM, localOnlyProcessing: TO_CONFIRM },
     caseStudy: {
-      problem:
-        'Shared files need clear control over who can access them and a record nobody can quietly edit.',
+      problem: 'Developers lose focus to context switching and long sessions without realising it.',
+      role: 'Team project.',
+      approach: [
+        'Collectors for keyboard, mouse, active application, window switching and idle events',
+        'A merging layer that finalises timestamps and combines all signals into one chronological activity stream',
+        'An IDE extension',
+        'A rule-based recommendation engine',
+        'A report generator summarising sessions',
+        'System design grounded in research on productivity and human–computer interaction',
+      ],
+      limitations: [
+        'Recommendations are rule-based heuristics, not a validated measure of focus or fatigue',
+      ],
+      next: ['User controls for what is collected', 'Evaluation with real users'],
+    },
+  },
+  {
+    id: 'dengue-dashboard',
+    title: 'Sri Lanka Dengue Outbreak Risk Dashboard',
+    subtitle: 'District-level outbreak risk',
+    status: 'completed',
+    category: 'ml',
+    featured: false,
+    period: TO_CONFIRM,
+    summary: 'Explore weekly cases and estimate next-week risk for 25 districts.',
+    tech: ['Streamlit', 'LightGBM'],
+    links: [{ label: 'GitHub', url: 'https://github.com/Jatheel/DengueDashboard' }],
+    caseStudy: {
+      problem: 'Seasonal risk thresholds differ by district.',
       role: TO_CONFIRM,
       approach: [
-        'Hash-linked audit records for every upload, share, download and revocation',
-        'Token-based sharing with optional expiry and recipient-only downloads',
-        "Client-side SHA-256 check so recipients can confirm a file wasn't altered",
-        'JWT auth, bcrypt hashing, role-based access control and admin approval of new accounts',
+        'Derived thresholds from training years and evaluated predictions on 2024 and 2025 observations.',
       ],
-      limitations: ['Centralised, hash-linked log — not a decentralised blockchain'],
-      next: [TO_CONFIRM],
+      limitations: ['Educational prototype for retrospective analysis.'],
+      next: [],
+    },
+  },
+  {
+    id: 'libraflow',
+    title: 'LibraFlow',
+    subtitle: 'Multi-agent library simulation',
+    status: 'completed',
+    category: 'automation',
+    featured: false,
+    period: TO_CONFIRM,
+    summary: 'Simulates borrowing, returns and staff allocation under competing requests.',
+    tech: ['Multi-agent systems'],
+    links: [{ label: 'GitHub', url: 'https://github.com/Jatheel/LibraFlow' }],
+    caseStudy: {
+      problem: 'How can library staff coordinate scarce resources?',
+      role: TO_CONFIRM,
+      approach: ['Six agent roles negotiate loans and bid for assignments.'],
+      limitations: ['Results depend on simulated demand and staffing.'],
+      next: [],
+    },
+  },
+  {
+    id: 'sensormind',
+    title: 'SensorMind',
+    subtitle: 'Explainable robotic sensor selection',
+    status: 'ongoing',
+    category: 'hardware',
+    featured: false,
+    period: TO_CONFIRM,
+    summary:
+      'A rule-based system under development for selecting sensors for indoor mobile robots.',
+    tech: ['CLIPS', 'Python'],
+    links: [{ label: 'GitHub', url: 'https://github.com/Jatheel/SensorMind' }],
+    caseStudy: {
+      problem: 'Indoor robots need sensors suited to their operating conditions.',
+      role: TO_CONFIRM,
+      approach: ['Design uses explicit rules to explain sensor and fusion recommendations.'],
+      limitations: ['Evaluation against engineers\u2019 recommendations is pending.'],
+      next: [],
     },
   },
   {
@@ -264,6 +374,16 @@ export const upNext = [
 /** @type {import('./types.js').Role[]} newest first */
 export const experience = [
   {
+    group: 'Professional',
+    title: 'AI Engineer Intern',
+    org: 'DeepL Blockchain Technologies (Pvt) Ltd.',
+    period: 'Feb to Apr 2026',
+    type: 'Part-time',
+    description:
+      'Tested the TilliT chatbot and reported unexpected behaviour. Researched and developed a LangGraph assistant for structured YAML specifications and evaluated services for automated customer email.',
+  },
+  {
+    group: 'Teaching',
     title: 'Robotics Tutor',
     org: 'Wisdom Campus',
     place: 'Beruwala',
@@ -273,6 +393,7 @@ export const experience = [
       'Teach Arduino-based robotics projects to beginners, from wiring sensors and motors to writing the code that drives them.',
   },
   {
+    group: 'Teaching',
     title: 'IT Tutor',
     org: 'MDC Organization',
     period: '2025 – present',
@@ -281,6 +402,7 @@ export const experience = [
       'Teach foundational IT concepts and plan structured practical sessions, explaining technical topics in simple, step-by-step language.',
   },
   {
+    group: 'Teaching',
     title: 'Mathematics & Physics Tutor',
     org: 'Self-employed',
     period: '2023 – 2024',
@@ -381,7 +503,7 @@ export const education = [
   {
     title: 'BSc (Hons) in Artificial Intelligence',
     institution: 'Faculty of Information Technology, University of Moratuwa',
-    detail: 'Third year (as of Nov 2026)',
+    detail: 'Third year',
     expectedGraduation: TO_CONFIRM,
   },
   {
@@ -399,7 +521,7 @@ export const site = {
   showUpNext: false,
   lang: 'en',
   description:
-    'Mohamed Jatheel — AI undergraduate at the University of Moratuwa building computer-vision models, LLM applications and Arduino robotics projects.',
+    'Mohamed Jatheel — AI undergraduate at the University of Moratuwa building computer-vision models, LangGraph and LangChain assistants, and Arduino robotics projects.',
   footer: '© {year} Mohamed Jatheel · Built with Vite and Three.js',
 };
 

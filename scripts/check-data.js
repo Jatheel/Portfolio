@@ -11,7 +11,7 @@ import { TO_CONFIRM } from '../src/data/confirm.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const STATUSES = ['completed', 'ongoing', 'planned'];
-const CATEGORIES = ['cv', 'genai', 'fullstack', 'automation', 'hardware'];
+const CATEGORIES = ['cv', 'genai', 'fullstack', 'automation', 'hardware', 'ml'];
 const STEP_STATES = ['done', 'active', 'todo'];
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -26,7 +26,7 @@ const BANNED = [
 const NEVER_LIST = ['ROS 2', 'Gazebo', 'Nav2', 'SLAM', 'PostgreSQL', 'SQLite'];
 // Keys that hold identifiers, not prose shown to readers.
 const ID_KEYS = new Set(['id', 'slug', 'projectId', 'file', 'cover', 'image']);
-const URL_KEY = /(url|^linkedin|^github)$/i;
+const URL_KEY = /(url|^linkedin|^github|^huggingFace)$/i;
 
 /**
  * @param {Record<string, any>} data  the module namespace of profile.js
@@ -47,7 +47,7 @@ export function validate(data) {
     if (URL_KEY.test(key) && !value.startsWith('https://')) {
       errors.push(`${at}: URL must use https:// (got "${value}")`);
     }
-    if (ID_KEYS.has(key) || URL_KEY.test(key)) return;
+    if (key === 'org' || ID_KEYS.has(key) || URL_KEY.test(key)) return;
     for (const word of bannedHits(value)) {
       const backed = project?.evidence?.some((e) => e.claim === word);
       if (!backed) errors.push(`${at}: banned word "${word}" without an evidence link`);

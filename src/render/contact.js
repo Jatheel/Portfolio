@@ -13,7 +13,7 @@ export function renderContact(ctx) {
       : '';
 
   const body = `<div class="contact reveal">
-<p class="contact__lead">${esc(profile.availability)}. The quickest way to reach me is email.</p>
+<p class="contact__lead">The quickest way to reach me is email.</p>
 <div class="contact__email">
 <a class="btn btn--primary" href="mailto:${email}">${icon('mail')} ${email}</a>
 <button type="button" class="btn btn--ghost" data-copy-email="${email}" hidden>${icon('copy')} <span data-copy-label>Copy email</span></button>
@@ -22,6 +22,7 @@ export function renderContact(ctx) {
 <ul class="contact__links" role="list">
 <li>${extLink(profile.linkedin, 'LinkedIn', 'contact__link')}</li>
 <li>${extLink(profile.github, 'GitHub', 'contact__link')}</li>
+<li>${extLink(profile.huggingFace, 'Hugging Face', 'contact__link')}</li>
 ${phone}
 </ul>
 ${
@@ -40,7 +41,7 @@ ${
 
   return section({
     id: 'contact',
-    index: '08 / Contact',
+    index: '07 / Contact',
     title: 'Contact',
     body,
     layout: 'antenna',

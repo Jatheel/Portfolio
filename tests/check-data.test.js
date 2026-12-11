@@ -44,7 +44,7 @@ test('rules: http URLs, metrics without measuredOn, missing limitations, bad ids
 test('ongoing projects cannot quote scores, skills never list unbuilt tools', () => {
   const bad = {
     ...data,
-    projects: [{ ...data.projects[0], summary: 'Detector with 92% mAP' }],
+    projects: [{ ...data.projects[0], metrics: [], summary: 'Detector with 92% mAP' }],
     skills: [{ name: 'Robotics', skills: [{ name: 'ROS 2', level: 'used' }] }],
   };
   const { errors } = validate(bad);

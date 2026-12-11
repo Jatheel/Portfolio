@@ -8,6 +8,7 @@ Thumbs.db
 .env
 .env.*
 .playwright-mcp/
+Ref/
 
 # Private planning document (contains contact details)
 /*.pdf

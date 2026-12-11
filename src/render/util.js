@@ -95,6 +95,7 @@ export const CATEGORY_LABEL = /** @type {const} */ ({
   cv: 'Computer Vision',
   genai: 'GenAI',
   fullstack: 'Full-stack',
+  ml: 'Applied ML',
   automation: 'Automation',
   hardware: 'Hardware',
 });

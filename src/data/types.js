@@ -3,7 +3,7 @@
  * JSDoc types for src/data/profile.js. `Confirmable` fields may hold the TO_CONFIRM symbol.
  * @typedef {string | symbol} Confirmable
  * @typedef {'completed'|'ongoing'|'planned'} Status
- * @typedef {'cv'|'genai'|'fullstack'|'automation'|'hardware'} Category
+ * @typedef {'cv'|'genai'|'fullstack'|'automation'|'hardware'|'ml'} Category
  * @typedef {{ label: string, url: Confirmable }} Link
  * @typedef {{ claim: string, url: Confirmable }} Evidence
  */
@@ -52,6 +52,7 @@
 
 /**
  * @typedef {Object} Role
+ * @property {'Professional'|'Teaching'} [group]
  * @property {string} title
  * @property {string} [org]
  * @property {Confirmable} [place]

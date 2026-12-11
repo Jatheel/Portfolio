@@ -55,7 +55,7 @@ ${each(nb.steps, (s, i) => {
   const state = isSet(s.state) ? String(s.state) : '';
   return `<li class="step${state ? ` step--${state}` : ''}">
 <span class="step__pad" aria-hidden="true">${state === 'done' ? icon('check') : String(i + 1).padStart(2, '0')}</span>
-<span class="step__label">${esc(s.label)}${s.optional ? ' <span class="step__opt">(optional)</span>' : ''}</span>
+<span class="step__label">${esc(s.label)}</span>
 ${state ? `<span class="step__state">${STATE_LABEL[state]}</span>` : ''}
 </li>`;
 })}

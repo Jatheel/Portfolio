@@ -7,7 +7,7 @@ export function initNav() {
       a,
     ]),
   );
-  // Leadership belongs to the "Teaching" nav item.
+  // Leadership belongs to the "Experience" nav item.
   const alias = /** @type {Record<string, string>} */ ({ leadership: 'experience' });
   const sections = [...document.querySelectorAll('main > section[id]')];
   if (!sections.length || !('IntersectionObserver' in window)) return;

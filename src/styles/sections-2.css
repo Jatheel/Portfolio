@@ -121,8 +121,8 @@
 }
 
 .skill--exposure {
-  border: 1px dashed var(--muted);
-  background: transparent;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
   color: var(--muted);
 }
 

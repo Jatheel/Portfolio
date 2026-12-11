@@ -4,22 +4,113 @@
   display: flex;
   align-items: center;
   padding: var(--s-8) var(--gutter);
+  overflow: hidden;
 }
 
 .hero__inner {
   width: 100%;
 }
 
-.hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-1);
-  padding: 4px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--veil);
-  font-size: var(--fs-sm);
-  color: var(--muted);
+.hero__chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 180px;
+  aspect-ratio: 1;
+  margin: -40px auto -12px;
+}
+
+.chip__traces {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  color: var(--copper);
+}
+
+.scene.is-ready ~ main .chip__traces {
+  visibility: hidden;
+}
+
+.chip__trace,
+.chip__nodes {
+  stroke: currentColor;
+}
+
+.chip__trace,
+.chip__outline {
+  stroke-opacity: 0.55;
+}
+
+.chip__outline {
+  stroke: var(--accent);
+}
+
+.chip__nodes {
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 12;
+}
+
+.chip__pulse {
+  stroke: var(--signal);
+  stroke-width: 3;
+  stroke-dasharray: 2 98;
+  stroke-dashoffset: -45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip__pulse {
+    animation: chip-signal 4s linear infinite;
+  }
+}
+
+@keyframes chip-signal {
+  to {
+    stroke-dashoffset: -145;
+  }
+}
+
+.hero__chip > :last-child {
+  position: relative;
+  width: 22%;
+}
+
+.hero__chip.has-scene-logo > :last-child {
+  visibility: hidden;
+}
+
+.scene-logo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.scene-logo > :first-child {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 800px) {
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+  }
+
+  .hero__copy {
+    grid-area: 1 / 1;
+  }
+
+  .hero__chip {
+    grid-area: 1 / 2;
+    justify-self: center;
+    width: 120%;
+    margin: 0;
+  }
 }
 
 .hero__title {
@@ -102,13 +193,14 @@
   color: var(--muted);
 }
 
-.about__avatar {
-  margin-bottom: var(--s-3);
+.experience-group + .experience-group {
+  margin-top: var(--s-5);
 }
 
+.hero__photo,
 .monogram {
-  width: 120px;
-  height: 120px;
+  width: clamp(64px, 9vw, 120px);
+  height: auto;
 }
 
 .monogram__pins line {
