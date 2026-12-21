@@ -88,8 +88,7 @@
 }
 
 .now__actions,
-.cs__links,
-.contact__cv-buttons {
+.cs__links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-1) var(--s-2);

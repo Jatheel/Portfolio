@@ -1,5 +1,5 @@
 // @ts-check
-import { esc, each, icon, asset, isSet } from './util.js';
+import { esc, each, icon, cvDownload, isSet } from './util.js';
 
 /** @typedef {import('./index.js').RenderContext} RenderContext */
 
@@ -75,7 +75,6 @@ export function heroStats(ctx) {
 export function renderHero(ctx) {
   const { profile } = ctx.data;
   const [firstRole] = profile.roles;
-  const cv = ctx.availableCvs[0];
 
   return `<section class="hero" id="hero" aria-labelledby="hero-title" data-layout="chip">
 <div class="hero__inner">
@@ -89,7 +88,7 @@ export function renderHero(ctx) {
 <span class="visually-hidden">${esc(profile.roles.join(', '))}</span></p>
 <div class="hero__ctas">
 <a class="btn btn--primary" href="#projects">See projects ${icon('arrow')}</a>
-${cv ? `<a class="btn btn--ghost" href="${esc(asset(cv.file))}" download>Download CV ${icon('download')}</a>` : `<a class="btn btn--ghost" href="#contact">Get in touch ${icon('mail')}</a>`}
+${cvDownload(ctx) || `<a class="btn btn--ghost" href="#contact">Get in touch ${icon('mail')}</a>`}
 </div>
 <dl class="stats">
 ${each(

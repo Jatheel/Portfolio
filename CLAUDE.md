@@ -8,8 +8,8 @@ show the result.
 
 ## 1. Mission
 
-A single-page portfolio that gets Jatheel shortlisted for **AI/ML, computer vision and robotics
-internships**. It must:
+A single-page portfolio showcasing Jatheel's **computer vision, machine learning and robotics
+projects**. It must:
 
 1. Load fast and read well on a phone (recruiters often open links on mobile).
 2. Make the strongest work obvious in 10 seconds: who he is, what he builds, proof (repos, demos).
@@ -104,7 +104,7 @@ Node 20 LTS. Deploy target: Vercel (static). `vite.config.js` uses `base: './'` 
    `load` + `requestIdleCallback` (fallback `setTimeout 300ms`), only if WebGL2 is available.
 3. **Status badges** on every project and **case-study panel** per project (deep-linkable).
 4. **Now building** panel driven by `profile.nowBuilding` with a step checklist and a `demoLive` flag.
-5. **Two CV downloads** (AI/ML, Computer Vision).
+5. **One CV** shared by the hero and contact sections.
 6. **Teaching & Leadership** section and **Arduino lab gallery**.
 7. **Theme** follows `prefers-color-scheme`, user choice saved in `localStorage` (try/catch), applied
    by an inline script before first paint (no flash).
@@ -131,8 +131,7 @@ Node 20 LTS. Deploy target: Vercel (static). `vite.config.js` uses `base: './'` 
 │   ├── projects/<id>.(png|jpg)
 │   └── lab/<slug>.(png|jpg)
 ├── public/
-│   ├── cv/Mohamed_Jatheel_CV_AI-ML.pdf
-│   ├── cv/Mohamed_Jatheel_CV_Computer-Vision.pdf
+│   ├── cv/Mohamed_Jatheel_CV.pdf
 │   ├── img/…                  # generated
 │   ├── og.png  favicon.svg  robots.txt
 └── src/
@@ -201,7 +200,7 @@ Node 20 LTS. Deploy target: Vercel (static). `vite.config.js` uses `base: './'` 
 
 ### 5.2 Export shape of `profile.js`
 `profile`, `nowBuilding`, `projects`, `upNext`, `experience`, `leadership`, `skills`, `lab`,
-`education`, `cvs`, `site`. Derived stats live in `render/hero.js`, computed from these.
+`education`, `site`. Derived stats live in `render/hero.js`, computed from these.
 
 ### 5.3 `scripts/check-data.js` rules
 - Every project: unique kebab `id`, valid `status`/`category`, non-empty `summary`, ≥1 `tech`.
@@ -225,7 +224,7 @@ Node 20 LTS. Deploy target: Vercel (static). `vite.config.js` uses `base: './'` 
 | 6 | `leadership` | Rotaract, students' association | (inherits `trace`) |
 | 7 | `skills` | Groups as rings; `exposure` items visually lighter with a legend | `rings` |
 | 8 | `lab` | Arduino practicals gallery (lazy images, lightbox) | `rings` → `board` |
-| 9 | `contact` | Email (mailto + copy button), LinkedIn, GitHub, two CV buttons; phone only if `showPhone` | `antenna` |
+| 9 | `contact` | Email (mailto + copy button), LinkedIn, GitHub, Download CV; phone only if `showPhone` | `antenna` |
 
 `upNext` (planned ideas) renders only if `site.showUpNext === true`, as a small list inside
 `projects`, each labelled "Planned".
@@ -363,17 +362,15 @@ Use this text as-is unless the owner edits it. `TO_CONFIRM` = use the sentinel.
 - focus areas: Large language models · Computer vision · Robotics & embedded systems ·
   Human-centred, privacy-aware AI
 - location: `TO_CONFIRM` (options: "Mannar, Sri Lanka" / "Moratuwa, Sri Lanka" / "Sri Lanka")
-- availability: "Open to AI/ML, computer vision and robotics internships"
 - email: jatheelmhd11@gmail.com
 - phone: 076 057 3227; **showPhone: false**
 - linkedin: https://linkedin.com/in/jatheelmhd
 - github: https://github.com/Jatheel
 - photo: `TO_CONFIRM` (fallback: monogram avatar "MJ" on a chip outline)
 
-### cvs
-- { label: "CV — AI / ML", file: "/cv/Mohamed_Jatheel_CV_AI-ML.pdf" }
-- { label: "CV — Computer Vision", file: "/cv/Mohamed_Jatheel_CV_Computer-Vision.pdf" }
-  (If a file is missing at build time, warn and hide that button.)
+### CV
+- `profile.cvFile` points to `/cv/Mohamed_Jatheel_CV.pdf`. If the file is missing at build time,
+  warn and hide the download in both sections.
 
 ### nowBuilding — CircuitCoach AI
 - status: ongoing; started: Nov 2026

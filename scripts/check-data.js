@@ -113,11 +113,9 @@ export function validate(data) {
       }
     }),
   );
-  (data.cvs ?? []).forEach((cv, i) => {
-    if (!existsSync(path.join(ROOT, 'public', cv.file))) {
-      warnings.push(`cvs[${i}]: ${cv.file} is missing — its button will be hidden`);
-    }
-  });
+  if (prof.cvFile && !existsSync(path.join(ROOT, 'public', prof.cvFile))) {
+    warnings.push(`profile.cvFile: ${prof.cvFile} is missing — CV downloads will be hidden`);
+  }
 
   return { errors, warnings, unconfirmed };
 }

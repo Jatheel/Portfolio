@@ -1,6 +1,6 @@
 # Mohamed Jatheel — Portfolio
 
-Single-page portfolio for AI/ML, computer vision and robotics internships. A 3D circuit board
+Single-page portfolio showcasing my work in computer vision, machine learning and robotics. A 3D circuit board
 rewires into a neural network as you scroll, and every project shows whether it is
 **Completed**, **Ongoing** or **Planned**.
 
@@ -37,8 +37,8 @@ Edit only `src/data/profile.js`, then run `npm run check:data && npm run build`.
 
 - **Unknown facts** use the `TO_CONFIRM` sentinel. The page hides those fields, and
   `check:data` prints where each one is (for example `projects[3].period`).
-- **CV PDFs** go in `public/cv/` with the file names listed in `cvs`. A missing file hides its
-  button, and the build prints a warning.
+- **CV** — Add or replace `public/cv/Mohamed_Jatheel_CV.pdf` and rebuild. The hero and contact
+  sections link to the same PDF. Both hide the download when the file is missing.
 - **Screenshots and photos**: put the originals in `assets-src/projects/<cover>.png`,
   `assets-src/lab/<image>.jpg` or `assets-src/profile/<photo>.jpg` and run `npm run images`.
   Then set `cover`, `lab[i].image` or `profile.photo`. Lab items without an image stay hidden

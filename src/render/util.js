@@ -44,6 +44,12 @@ export function asset(p) {
   return p.startsWith('/') ? `.${p}` : p;
 }
 
+/** @param {import('./index.js').RenderContext} ctx */
+export function cvDownload(ctx) {
+  if (!ctx.hasCv) return '';
+  return `<a class="btn btn--ghost" href="${esc(asset(ctx.data.profile.cvFile))}" download>Download CV <span class="visually-hidden">(PDF)</span>${icon('download')}</a>`;
+}
+
 /**
  * Keep only confirmed values.
  * @template T

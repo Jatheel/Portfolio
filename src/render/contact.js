@@ -1,5 +1,5 @@
 // @ts-check
-import { esc, each, section, extLink, icon, asset } from './util.js';
+import { esc, section, extLink, icon, cvDownload } from './util.js';
 
 /** @typedef {import('./index.js').RenderContext} RenderContext */
 
@@ -25,18 +25,7 @@ export function renderContact(ctx) {
 <li>${extLink(profile.huggingFace, 'Hugging Face', 'contact__link')}</li>
 ${phone}
 </ul>
-${
-  ctx.availableCvs.length
-    ? `<div class="contact__cvs">
-<h3 class="eyebrow">Download my CV</h3>
-<p class="contact__cv-buttons">${each(
-        ctx.availableCvs,
-        (cv) =>
-          `<a class="btn btn--ghost" href="${esc(asset(cv.file))}" download>${icon('download')} ${esc(cv.label)} <span class="visually-hidden">(PDF)</span></a>`,
-      )}</p>
-</div>`
-    : ''
-}
+${cvDownload(ctx)}
 </div>`;
 
   return section({

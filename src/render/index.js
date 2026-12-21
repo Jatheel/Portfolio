@@ -20,14 +20,14 @@ export { renderHead, renderSitemap, renderRobots, siteUrl };
  * @property {ProfileData} data
  * @property {number} year          build year, used for derived stats and the footer
  * @property {string} today         ISO date for the sitemap
- * @property {import('../data/types.js').Cv[]} availableCvs  CVs whose PDF exists
+ * @property {boolean} hasCv  Whether the CV PDF exists
  * @property {import('./picture.js').ImageManifest} images
  * @property {(id: string, alt: string, cls?: string, opts?: { eager?: boolean, sizes?: string }) => string} picture
  */
 
 /**
  * @param {ProfileData} data
- * @param {{ year?: number, today?: string, availableCvs?: import('../data/types.js').Cv[], images?: import('./picture.js').ImageManifest }} [opts]
+ * @param {{ year?: number, today?: string, hasCv?: boolean, images?: import('./picture.js').ImageManifest }} [opts]
  * @returns {RenderContext}
  */
 export function createContext(data, opts = {}) {
@@ -37,7 +37,7 @@ export function createContext(data, opts = {}) {
     data,
     year: opts.year ?? now.getFullYear(),
     today: opts.today ?? now.toISOString().slice(0, 10),
-    availableCvs: opts.availableCvs ?? [],
+    hasCv: opts.hasCv ?? false,
     images,
     picture: (id, alt, cls, o) => picture(images, id, alt, cls, o),
   };

@@ -74,6 +74,4 @@
  * @property {Confirmable} [expectedGraduation]
  */
 
-/** @typedef {{ label: string, file: string, audience: string }} Cv */
-
 export {};

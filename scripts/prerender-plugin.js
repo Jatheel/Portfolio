@@ -46,14 +46,11 @@ export function prerender() {
     const render = await load('src/render/index.js');
     const manifestPath = path.join(root, 'src/data/image-manifest.json');
     const images = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
-    const availableCvs = data.cvs.filter((/** @type {{ file: string }} */ cv) => {
-      const ok = existsSync(path.join(root, 'public', cv.file));
-      if (!ok) console.warn(`[prerender] ${cv.file} not found — hiding that CV button`);
-      return ok;
-    });
+    const hasCv = existsSync(path.join(root, 'public', data.profile.cvFile));
+    if (!hasCv) console.warn(`[prerender] ${data.profile.cvFile} not found — hiding CV downloads`);
     const fromEnv = !server && typeof data.site.url !== 'string' ? envSiteUrl() : '';
     const site = fromEnv ? { ...data.site, url: fromEnv } : data.site;
-    const ctx = render.createContext({ ...data, site }, { availableCvs, images });
+    const ctx = render.createContext({ ...data, site }, { hasCv, images });
     return { ctx, render };
   }
 

@@ -11,19 +11,29 @@ import { TO_CONFIRM } from './confirm.js';
 export const profile = {
   name: 'Mohamed Jatheel',
   initials: 'MJ',
-  title: 'AI Undergraduate · Computer Vision · LLM Applications · Robotics',
-  roles: ['computer-vision models', 'LLM + RAG assistants', 'FastAPI backends', 'Arduino robotics'],
+  title: 'AI Undergraduate · Computer Vision · Machine Learning · Robotics',
+  roles: [
+    'object detectors',
+    'forecasting models',
+    'LLM assistants',
+    'agent simulations',
+    'robotics prototypes',
+    'APIs with FastAPI',
+  ],
   intro:
-    'Third-year AI undergraduate at the University of Moratuwa. I build computer-vision models and use LangGraph and LangChain to create assistants that answer questions from source documents. I also teach Arduino robotics.',
+    "I'm a third-year AI undergraduate at the University of Moratuwa and a robotics tutor at Wisdom Campus. My work in AI spans computer vision, forecasting and language models.",
   about: [
     "I'm studying for a BSc (Hons) in Artificial Intelligence at the University of Moratuwa's Faculty of Information Technology. I like taking an idea all the way from research and architecture to a working app with an API and an interface.",
-    'My current focus is computer vision: CircuitCoach AI, a detector that recognises electronic components and explains what they do. During my internship on TilliT, I used LangGraph and LangChain to build an assistant that retrieves rules from YAML specifications, and I teach Arduino robotics at Wisdom Campus.',
+    "I've applied that approach to computer vision and forecasting, building tools that identify electronic components in photos and predict tourism demand in Sri Lanka. During my AI engineering internship, I used LangChain and LangGraph to build an assistant that cites its sources. I also teach Arduino robotics at Wisdom Campus, where I help beginners connect code with sensors and motors.",
   ],
   focusAreas: [
-    'Large language models',
-    'Computer vision',
+    'Computer vision & deep learning',
+    'Applied machine learning',
+    'Generative AI',
+    'Retrieval-augmented generation (RAG)',
+    'LangChain & LangGraph',
+    'Multi-agent systems',
     'Robotics & embedded systems',
-    'Human-centred, privacy-aware AI',
   ],
   // Options: "Mannar, Sri Lanka" / "Moratuwa, Sri Lanka" / "Sri Lanka"
   location: TO_CONFIRM,
@@ -33,20 +43,11 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/jatheelmhd',
   huggingFace: 'https://huggingface.co/JatheelMHD',
   github: 'https://github.com/Jatheel',
+  cvFile: '/cv/Mohamed_Jatheel_CV.pdf',
   // Image id in public/img/; until then a monogram avatar is drawn.
   photo: TO_CONFIRM,
   teachingSince: 2023,
 };
-
-/** @type {import('./types.js').Cv[]} */
-export const cvs = [
-  { label: 'CV — AI / ML', file: '/cv/Mohamed_Jatheel_CV_AI-ML.pdf', audience: 'AI / ML' },
-  {
-    label: 'CV — Computer Vision',
-    file: '/cv/Mohamed_Jatheel_CV_Computer-Vision.pdf',
-    audience: 'Computer Vision',
-  },
-];
 
 export const nowBuilding = {
   projectId: 'circuitcoach-ai',
@@ -87,6 +88,9 @@ export const projects = [
       'Python',
       'PyTorch',
       'Ultralytics YOLO26n',
+      'OpenCV',
+      'ByteTrack',
+      'OpenVINO',
       'Hugging Face',
       'ONNX Runtime Web',
       'Kaggle GPU',
@@ -108,7 +112,8 @@ export const projects = [
         'Label checks, duplicate and near-duplicate removal, then a 75/15/10 re-split by duplicate group so near-identical photos never cross the train/test line',
         'Fine-tune YOLO26n from pretrained weights on a Kaggle GPU',
         'Short, sourced knowledge cards per component in one JSON file shared by every demo',
-        'Web demo on Hugging Face Spaces; optional Flutter Android app for offline detection',
+        'Run the detector in the browser with ONNX Runtime Web on Hugging Face Spaces',
+        'Track and count parts in video with OpenCV and ByteTrack',
       ],
       limitations: [
         'All training photos come from one lab, so accuracy on other desks will be lower',
@@ -141,8 +146,9 @@ export const projects = [
       },
       {
         label: 'Dataset on GitHub',
-        url: 'https://github.com/Jatheel/ml-prediction/blob/main/data/processed/tourism_monthly.csv',
+        url: 'https://github.com/Jatheel/lankaTour/blob/main/data/processed/tourism_monthly.csv',
       },
+      { label: 'Source on GitHub', url: 'https://github.com/Jatheel/lankaTour' },
     ],
     caseStudy: {
       problem: 'How does seasonal demand vary across source markets?',
@@ -216,7 +222,7 @@ export const projects = [
     caseStudy: {
       problem:
         'Finding the right alternative documents and conditions in long YAML rule sets is slow and error-prone.',
-      role: 'Researched and developed the YAML assistant during my AI engineering internship on TilliT.',
+      role: 'Researched and built the YAML assistant for TilliT using LangGraph and LangChain.',
       approach: [
         'LangGraph tool-using agent with a bounded iteration loop',
         'Deterministic YAML lookup for exact rule keys plus embedding search (all-MiniLM-L6-v2 + ChromaDB) for vague questions',
@@ -288,7 +294,7 @@ export const projects = [
     featured: false,
     period: TO_CONFIRM,
     summary: 'Explore weekly cases and estimate next-week risk for 25 districts.',
-    tech: ['Streamlit', 'LightGBM'],
+    tech: ['Python', 'Streamlit', 'Random Forest', 'XGBoost', 'LightGBM', 'CatBoost'],
     links: [{ label: 'GitHub', url: 'https://github.com/Jatheel/DengueDashboard' }],
     caseStudy: {
       problem: 'Seasonal risk thresholds differ by district.',
@@ -309,7 +315,7 @@ export const projects = [
     featured: false,
     period: TO_CONFIRM,
     summary: 'Simulates borrowing, returns and staff allocation under competing requests.',
-    tech: ['Multi-agent systems'],
+    tech: ['Python', 'Multi-agent systems'],
     links: [{ label: 'GitHub', url: 'https://github.com/Jatheel/LibraFlow' }],
     caseStudy: {
       problem: 'How can library staff coordinate scarce resources?',
@@ -432,56 +438,88 @@ export const leadership = [
 /** @type {import('./types.js').SkillGroup[]} */
 export const skills = [
   {
-    name: 'Languages',
-    skills: ['Python', 'JavaScript', 'Java', 'C'].map((name) => used(name)),
-  },
-  {
-    name: 'AI & ML',
+    name: 'Computer Vision & Deep Learning',
     skills: [
-      used('Machine-learning fundamentals'),
-      used('Model training & evaluation'),
-      used('LLM applications (LangGraph, LangChain)'),
-      used('RAG & embeddings'),
-      used('NLP concepts'),
-      { name: 'Object detection — Ultralytics YOLO', level: 'exposure', note: 'in progress' },
-    ],
+      'PyTorch',
+      'Ultralytics YOLO26n',
+      'OpenCV',
+      'Object detection',
+      'Object tracking',
+      'ByteTrack',
+      'Model fine-tuning',
+      'ONNX Runtime Web',
+      'OpenVINO',
+    ].map(used),
   },
   {
-    name: 'Backend',
-    skills: ['FastAPI', 'Pydantic', 'Node.js', 'Express', 'REST APIs', 'Server-sent events'].map(
-      (name) => used(name),
-    ),
-  },
-  {
-    name: 'Frontend',
-    skills: ['React', 'Vite', 'Tailwind CSS', 'HTML/CSS/JavaScript'].map((name) => used(name)),
-  },
-  {
-    name: 'Data',
-    skills: [used('MongoDB Atlas'), used('Mongoose'), exposure('ChromaDB')],
-  },
-  {
-    name: 'Tools',
+    name: 'Machine Learning & Data Science',
     skills: [
+      'Time-series forecasting',
+      'Feature engineering',
+      'Model evaluation',
+      'Ensemble learning',
+      'CatBoost',
+      'XGBoost',
+      'LightGBM',
+      'Random Forest',
+    ].map(used),
+  },
+  {
+    name: 'Generative AI & Intelligent Systems',
+    skills: [
+      'LangGraph',
+      'LangChain',
+      'RAG',
+      'Semantic search',
+      'Embeddings',
+      'Sentence Transformers',
+      'ChromaDB',
+      'Multi-agent systems',
+      'Rule-based systems',
+    ].map(used),
+  },
+  {
+    name: 'Programming & Development',
+    skills: [
+      'Python',
+      'JavaScript',
+      'TypeScript',
+      'Java',
+      'C',
+      'FastAPI',
+      'Node.js',
+      'Express',
+      'React',
+      'Streamlit',
+      'REST APIs',
+    ].map(used),
+  },
+  {
+    name: 'Deployment, Data & Tools',
+    skills: [
+      used('Hugging Face Hub'),
+      used('Hugging Face Spaces'),
+      used('Kaggle'),
+      used('MongoDB Atlas'),
       used('Git & GitHub'),
-      used('Postman'),
-      used('cURL'),
+      used('pytest'),
       exposure('Docker'),
-      exposure('pytest'),
       exposure('Ruff'),
       exposure('GitHub Actions'),
     ],
   },
   {
-    name: 'Hardware',
+    name: 'Robotics & Embedded Systems',
     skills: [
       'Arduino Uno',
-      'Ultrasonic/IR/LDR sensors',
-      'Servo & DC motors',
-      'Motor drivers',
-      'LCD & 7-segment displays',
-      'Serial communication with Processing',
-    ].map((name) => used(name)),
+      'ESP32',
+      'RFID tracking',
+      'Sensor integration',
+      'Servo & DC motor control',
+      'Serial communication',
+      'Path optimisation',
+      'Robotics prototyping',
+    ].map(used),
   },
 ];
 
@@ -521,7 +559,7 @@ export const site = {
   showUpNext: false,
   lang: 'en',
   description:
-    'Mohamed Jatheel — AI undergraduate at the University of Moratuwa building computer-vision models, LangGraph and LangChain assistants, and Arduino robotics projects.',
+    'Mohamed Jatheel studies AI at the University of Moratuwa and teaches robotics at Wisdom Campus. His experience spans AI engineering, computer vision and forecasting.',
   footer: '© {year} Mohamed Jatheel · Built with Vite and Three.js',
 };
 
