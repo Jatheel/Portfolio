@@ -77,7 +77,7 @@ ${cs.credit ? `<p class="cs__credit">${esc(cs.credit)}</p>` : ''}
 
 /** @param {Project[]} projects */
 export function renderCaseStudies(projects) {
-  const withCs = projects.filter((p) => p.caseStudy);
+  const withCs = projects.filter((p) => !p.summaryOnly && p.caseStudy);
   if (!withCs.length) return '';
   return `<div class="case-studies" data-case-studies>
 <h3 class="case-studies__title">Case studies</h3>

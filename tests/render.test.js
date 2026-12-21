@@ -44,6 +44,10 @@ test('rendered page never leaks sentinels or broken values', () => {
   }
 });
 
+test('rendered markup respects the stylesheet-only content security policy', () => {
+  assert.doesNotMatch(page, /\sstyle\s*=|<style\b/i);
+});
+
 test('privacy: phone is hidden by default, no WhatsApp link', () => {
   assert.equal(data.profile.showPhone, false);
   assert.ok(!page.includes('tel:'));
@@ -51,8 +55,17 @@ test('privacy: phone is hidden by default, no WhatsApp link', () => {
   assert.ok(!/wa\.me|whatsapp/i.test(page));
 });
 
-test('every non-planned project shows a status badge and has a case study', () => {
-  for (const p of data.projects.filter((x) => x.status !== 'planned')) {
+test('private projects show summaries without links or case studies', () => {
+  for (const id of ['smartdesk', 'warehouse-bot']) {
+    const card = page.split(`data-project="${id}"`)[1].split('</article>')[0];
+    assert.match(card, /project-card__summary/);
+    assert.doesNotMatch(card, /href=|data-open-project|class="tags"/);
+    assert.ok(!page.includes(`id="project/${id}"`));
+  }
+});
+
+test('full projects show a status badge and have a case study', () => {
+  for (const p of data.projects.filter((x) => x.status !== 'planned' && !x.summaryOnly)) {
     assert.ok(page.includes(`data-project="${p.id}"`), p.id);
     assert.ok(page.includes(`id="project/${p.id}"`), `${p.id} case study`);
   }

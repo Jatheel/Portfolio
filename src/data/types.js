@@ -25,11 +25,12 @@
  * @typedef {Object} Project
  * @property {string} id                 kebab-case, used in #project/<id>
  * @property {string} title
- * @property {string} subtitle
+ * @property {string} [subtitle]
+ * @property {boolean} [summaryOnly] Publish only the title and summary of a private project.
  * @property {Status} status
  * @property {Category} category
  * @property {boolean} [featured]
- * @property {Confirmable} period
+ * @property {Confirmable} [period]
  * @property {string} summary
  * @property {Array<Confirmable>} tech
  * @property {Link[]} links
@@ -56,13 +57,13 @@
  * @property {string} title
  * @property {string} [org]
  * @property {Confirmable} [place]
- * @property {Confirmable} period
+ * @property {Confirmable} [period]
  * @property {string} [type]
  * @property {string} description
  * @property {Record<string, Confirmable>} [open]
  */
 
-/** @typedef {{ slug: string, title: string, image: Confirmable }} LabItem */
+/** @typedef {{ slug: string, title: string, image?: Confirmable }} LabItem */
 
 /**
  * @typedef {Object} Education

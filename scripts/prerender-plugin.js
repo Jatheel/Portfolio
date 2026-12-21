@@ -46,8 +46,9 @@ export function prerender() {
     const render = await load('src/render/index.js');
     const manifestPath = path.join(root, 'src/data/image-manifest.json');
     const images = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
-    const hasCv = existsSync(path.join(root, 'public', data.profile.cvFile));
-    if (!hasCv) console.warn(`[prerender] ${data.profile.cvFile} not found — hiding CV downloads`);
+    const { cvFile } = data.profile;
+    const hasCv = Boolean(cvFile && existsSync(path.join(root, 'public', cvFile)));
+    if (cvFile && !hasCv) console.warn(`[prerender] ${cvFile} not found — hiding CV downloads`);
     const fromEnv = !server && typeof data.site.url !== 'string' ? envSiteUrl() : '';
     const site = fromEnv ? { ...data.site, url: fromEnv } : data.site;
     const ctx = render.createContext({ ...data, site }, { hasCv, images });
@@ -73,9 +74,7 @@ export function prerender() {
         const { ctx, render } = await context();
         last = { ctx, render };
         if (!render.siteUrl?.(ctx) && !server) {
-          console.warn(
-            '[prerender] site.url is TO_CONFIRM and no valid SITE_URL — no canonical URL or sitemap',
-          );
+          console.warn('[prerender] No site URL configured — skipping canonical URL and sitemap');
         }
         const parts = {
           HEAD: render.renderHead(ctx),

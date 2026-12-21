@@ -26,7 +26,7 @@ npm run preview      # serve dist/
 | `npm run lint`                   | ESLint + Prettier check + type check (`tsc` on JSDoc types)           |
 | `npm test`                       | Unit tests (Node's built-in runner): escaping, privacy, data rules    |
 | `npm run check:data`             | Validates `profile.js` and lists every open `TO_CONFIRM` fact         |
-| `npm run check:data -- --strict` | Fails while any `TO_CONFIRM` remains (CI uses this on `main`)         |
+| `npm run check:data -- --strict` | Checks completeness and fails while any `TO_CONFIRM` remains          |
 | `npm run images`                 | `assets-src/` → AVIF + WebP at 480/800/1200/1600 px, plus `og.png`    |
 | `npm run check:links`            | Checks every link in `dist/`                                          |
 | `npx lhci autorun`               | Lighthouse CI against `dist/` with the budgets in `lighthouserc.json` |
@@ -37,8 +37,8 @@ Edit only `src/data/profile.js`, then run `npm run check:data && npm run build`.
 
 - **Unknown facts** use the `TO_CONFIRM` sentinel. The page hides those fields, and
   `check:data` prints where each one is (for example `projects[3].period`).
-- **CV** — Add or replace `public/cv/Mohamed_Jatheel_CV.pdf` and rebuild. The hero and contact
-  sections link to the same PDF. Both hide the download when the file is missing.
+- **CV** — Leave `profile.cvFile` null to hide the download. To publish a CV, add
+  `public/cv/Mohamed_Jatheel_CV.pdf`, set `profile.cvFile` to `/cv/Mohamed_Jatheel_CV.pdf` and rebuild.
 - **Screenshots and photos**: put the originals in `assets-src/projects/<cover>.png`,
   `assets-src/lab/<image>.jpg` or `assets-src/profile/<photo>.jpg` and run `npm run images`.
   Then set `cover`, `lab[i].image` or `profile.photo`. Lab items without an image stay hidden
@@ -101,8 +101,8 @@ Vercel the project's production domain automatically. Set `site.url` once the do
 4. Open the deployment, check the response headers and that `/sitemap.xml` exists.
 5. Optional custom domain: add it in Vercel, then set `site.url` to it and push.
 
-CI runs `check:data --strict` on `main`, so it stays red until every `TO_CONFIRM` is resolved.
-That does not block Vercel deployments.
+CI runs `npm run check:data -- --strict` on `main`. Omit optional fields that should stay
+private. Reserve `TO_CONFIRM` for open questions that need an answer before publishing.
 
 ## Deviations from CLAUDE.md (and why)
 

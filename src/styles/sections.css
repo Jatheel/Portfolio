@@ -62,6 +62,18 @@
   .chip__pulse {
     animation: chip-signal 4s linear infinite;
   }
+
+  .chip__pulse--1 {
+    animation-delay: -1s;
+  }
+
+  .chip__pulse--4 {
+    animation-delay: -4s;
+  }
+
+  .chip__pulse--7 {
+    animation-delay: -7s;
+  }
 }
 
 @keyframes chip-signal {

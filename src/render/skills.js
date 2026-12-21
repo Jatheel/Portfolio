@@ -5,10 +5,14 @@ import { esc, each, section } from './util.js';
 
 /** @param {RenderContext} ctx */
 export function renderSkills(ctx) {
-  const body = `<p class="legend reveal">
+  const hasExposure = ctx.data.skills.some((group) =>
+    group.skills.some((s) => s.level === 'exposure'),
+  );
+  const legend = `<p class="legend reveal">
 <span class="legend__item"><span class="skill skill--used" aria-hidden="true">Aa</span> Used in projects</span>
 <span class="legend__item"><span class="skill skill--exposure" aria-hidden="true">Aa</span> Exposure — learning or used briefly</span>
-</p>
+</p>`;
+  const body = `${hasExposure ? legend : ''}
 <ul class="skill-groups" role="list">
 ${each(
   ctx.data.skills,

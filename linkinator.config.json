@@ -3,5 +3,5 @@
   "silent": true,
   "timeout": 30000,
   "retry": true,
-  "skip": ["^https://(www\\.)?linkedin\\.com", "^mailto:"]
+  "skip": ["^https://(www\\.)?linkedin\\.com", "^mailto:", "^https://lankatour\\.streamlit\\.app/$"]
 }

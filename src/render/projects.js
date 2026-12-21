@@ -37,6 +37,14 @@ ${each(
  * @param {Project} p @param {RenderContext} ctx
  */
 function card(p, ctx) {
+  if (p.summaryOnly) {
+    return `<li class="project-card card card--trace reveal" data-project="${esc(p.id)}" data-category="${esc(p.category)}">
+<article class="project-card__body" aria-labelledby="card-${esc(p.id)}">
+<h3 class="project-card__title" id="card-${esc(p.id)}">${esc(p.title)}</h3>
+<p class="project-card__summary">${esc(p.summary)}</p>
+</article>
+</li>`;
+  }
   const cover = p.cover
     ? ctx.picture(`projects/${p.cover}`, `${p.title} screenshot`, 'project-card__cover')
     : '';
@@ -90,8 +98,8 @@ ${renderCaseStudies(shown)}`;
   return section({
     id: 'projects',
     index: '03 / Projects',
-    title: 'Projects',
-    lead: 'Each project says whether it is completed or still in progress. Open one for the problem, my role, the approach and its limits.',
+    title: 'Selected projects',
+    lead: 'Here are a few of my projects. Open a case study to see what I built, how it works and where it falls short.',
     body,
     layout: 'neural',
   });

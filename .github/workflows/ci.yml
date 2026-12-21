@@ -30,7 +30,6 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      # Strict on main: launch is blocked until every TO_CONFIRM fact is settled.
       - name: Data check
         run: |
           if [ "$GITHUB_REF" = "refs/heads/main" ]; then
@@ -44,6 +43,10 @@ jobs:
 
       - name: Link check
         run: npm run check:links
+
+      # Streamlit redirects in a loop unless the client retains session cookies.
+      - name: Check LankaTour dashboard
+        run: curl --fail --silent --show-error --location --cookie '' --max-time 30 --retry 2 https://lankatour.streamlit.app/ --output /dev/null
 
       - name: Lighthouse CI
         run: npx lhci autorun

@@ -46,7 +46,7 @@ export function asset(p) {
 
 /** @param {import('./index.js').RenderContext} ctx */
 export function cvDownload(ctx) {
-  if (!ctx.hasCv) return '';
+  if (!ctx.hasCv || !ctx.data.profile.cvFile) return '';
   return `<a class="btn btn--ghost" href="${esc(asset(ctx.data.profile.cvFile))}" download>Download CV <span class="visually-hidden">(PDF)</span>${icon('download')}</a>`;
 }
 

@@ -44,7 +44,7 @@ function chipTraces() {
       return `<path d="${path}" class="chip__trace"/>
 <path d="${path}" class="chip__nodes"/>
 <circle cx="${end}" cy="${y + bend}" r="2.8" fill="currentColor"/>
-${(i + side) % 3 === 1 ? `<path d="${path}" pathLength="100" class="chip__pulse" style="animation-delay:-${i + side}s"/>` : ''}`;
+${(i + side) % 3 === 1 ? `<path d="${path}" pathLength="100" class="chip__pulse chip__pulse--${i + side}"/>` : ''}`;
     });
     return `<g transform="rotate(${angle} 250 250)">${leads.join('')}</g>`;
   });
@@ -64,7 +64,7 @@ export function heroStats(ctx) {
   return [
     {
       value: projects.filter((p) => p.status === 'completed').length,
-      label: 'completed projects',
+      label: 'completed projects shown',
     },
     { value: Math.max(0, ctx.year - profile.teachingSince), label: 'years teaching' },
     { value: nowBuilding.dataset.classes, label: 'component classes in training data' },

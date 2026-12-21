@@ -6,9 +6,8 @@ import { TO_CONFIRM } from '../src/data/confirm.js';
 import { validate, bannedHits } from '../scripts/check-data.js';
 
 test('seed data passes validation', () => {
-  const { errors, unconfirmed } = validate({ ...data });
+  const { errors } = validate({ ...data });
   assert.deepEqual(errors, []);
-  assert.ok(unconfirmed.includes('site.url'));
 });
 
 test('banned words are caught, honest negations are not', () => {
@@ -53,7 +52,11 @@ test('ongoing projects cannot quote scores, skills never list unbuilt tools', ()
 });
 
 test('unconfirmed values are reported with their path', () => {
-  const { unconfirmed } = validate({ ...data, site: { ...data.site, url: TO_CONFIRM } });
+  const { unconfirmed } = validate({
+    ...data,
+    site: { ...data.site, url: TO_CONFIRM },
+    profile: { ...data.profile, location: TO_CONFIRM },
+  });
   assert.ok(unconfirmed.includes('site.url'));
   assert.ok(unconfirmed.includes('profile.location'));
 });

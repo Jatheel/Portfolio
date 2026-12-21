@@ -2,7 +2,7 @@
 /**
  * Validates src/data/profile.js against the truthfulness rules in CLAUDE.md §2.2 and §5.3.
  *   npm run check:data              errors fail; TO_CONFIRM items are listed as warnings
- *   npm run check:data -- --strict  any remaining TO_CONFIRM also fails (CI on main)
+ *   npm run check:data -- --strict  any remaining TO_CONFIRM also fails
  */
 import { existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -69,6 +69,11 @@ export function validate(data) {
     if (!CATEGORIES.includes(p.category)) errors.push(`${at}.category: invalid`);
     if (!nonEmpty(p.summary)) errors.push(`${at}.summary: required`);
     if (!nonEmpty(p.title)) errors.push(`${at}.title: required`);
+    if (p.summaryOnly === true) {
+      if (p.caseStudy || p.links?.length || p.tech?.length || p.cover)
+        errors.push(`${at}: summary-only project must omit private details`);
+      return;
+    }
     if (!(p.tech ?? []).some(nonEmpty))
       errors.push(`${at}.tech: needs at least one confirmed item`);
     if (p.status !== 'planned') {
