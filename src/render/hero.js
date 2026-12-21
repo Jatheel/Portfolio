@@ -75,13 +75,19 @@ export function heroStats(ctx) {
 export function renderHero(ctx) {
   const { profile } = ctx.data;
   const [firstRole] = profile.roles;
+  const titles = profile.title.split(' · ');
+  const middle = Math.ceil(titles.length / 2);
+  const title = [titles.slice(0, middle), titles.slice(middle)]
+    .filter((group) => group.length)
+    .map((group) => esc(group.join(' · ')))
+    .join('<span class="hero__divider"> · </span>');
 
   return `<section class="hero" id="hero" aria-labelledby="hero-title" data-layout="chip">
 <div class="hero__inner">
 <div class="hero__chip">${chipTraces()}${avatar(ctx)}</div>
 <div class="hero__copy">
 <h1 class="hero__title" id="hero-title">${esc(profile.name)}</h1>
-<p class="hero__role">${esc(profile.title)}</p>
+<p class="hero__role">${title}</p>
 <p class="hero__intro">${esc(profile.intro)}</p>
 <p class="hero__rotator">I build
 <span class="rotator" data-rotator data-words="${esc(JSON.stringify(profile.roles))}" aria-hidden="true">${esc(firstRole)}</span>

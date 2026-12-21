@@ -1,6 +1,32 @@
 // @ts-check
+function initMenu() {
+  const button = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('#sections-nav');
+  if (!(button instanceof HTMLButtonElement) || !nav) return;
+
+  button.hidden = false;
+  const expanded = () => button.getAttribute('aria-expanded') === 'true';
+  const close = () => button.setAttribute('aria-expanded', 'false');
+  button.addEventListener('click', () => button.setAttribute('aria-expanded', String(!expanded())));
+  document.addEventListener('click', (event) => {
+    if (expanded() && event.target instanceof Element && !button.contains(event.target)) close();
+  });
+  document.addEventListener('focusin', (event) => {
+    if (event.target instanceof Element && event.target !== button && !nav.contains(event.target))
+      close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && expanded()) {
+      close();
+      button.focus();
+    }
+  });
+  window.matchMedia('(min-width: 800px)').addEventListener('change', close);
+}
+
 /** Marks the nav link of the section currently in view. */
 export function initNav() {
+  initMenu();
   const links = new Map(
     [...document.querySelectorAll('[data-nav]')].map((a) => [
       /** @type {HTMLElement} */ (a).dataset.nav,

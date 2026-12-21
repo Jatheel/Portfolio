@@ -97,5 +97,10 @@ function wireHighlights(scene) {
 }
 
 export function initScene() {
-  whenIdle(load);
+  // In the stacked hero the fixed logo would scroll over the introduction.
+  const wide = window.matchMedia('(min-width: 800px)');
+  whenIdle(() => {
+    if (wide.matches) load();
+    else wide.addEventListener('change', () => load(), { once: true });
+  });
 }

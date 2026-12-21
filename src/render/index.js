@@ -58,7 +58,8 @@ export function renderHeader(ctx) {
   return `<header class="site-header">
 <div class="site-header__inner">
 <a class="brand" href="#hero"><span class="brand__chip" aria-hidden="true">${esc(profile.initials)}</span><span class="brand__name">${esc(profile.name)}</span></a>
-<nav class="nav" aria-label="Sections">
+<button class="nav-toggle" type="button" hidden aria-controls="sections-nav" aria-expanded="false">Menu</button>
+<nav class="nav" id="sections-nav" aria-label="Sections">
 <ul class="nav__list" role="list">
 ${NAV.map(([id, label]) => `<li><a class="nav__link" href="#${id}" data-nav="${id}">${label}</a></li>`).join('')}
 </ul>
