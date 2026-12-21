@@ -1,5 +1,5 @@
 // @ts-check
-import { esc, each, icon, cvDownload, isSet } from './util.js';
+import { esc, each, icon, cvDownload, isSet, extLink } from './util.js';
 
 /** @typedef {import('./index.js').RenderContext} RenderContext */
 
@@ -60,14 +60,15 @@ ${banks.join('')}
  * @param {RenderContext} ctx
  */
 export function heroStats(ctx) {
-  const { projects, profile, nowBuilding } = ctx.data;
+  const { projects, profile, lankaTourRecords } = ctx.data;
   return [
+    { value: projects.length, label: 'total projects' },
     {
-      value: projects.filter((p) => p.status === 'completed').length,
-      label: 'completed projects shown',
+      value: Math.max(0, ctx.year - profile.experienceSince),
+      suffix: '+',
+      label: 'years of experience',
     },
-    { value: Math.max(0, ctx.year - profile.teachingSince), label: 'years teaching' },
-    { value: nowBuilding.dataset.classes, label: 'component classes in training data' },
+    { value: Math.floor(lankaTourRecords / 1000), suffix: 'K+', label: 'data records processed' },
   ];
 }
 
@@ -101,10 +102,15 @@ ${each(
   heroStats(ctx),
   (s) => `<div class="stat">
 <dt class="stat__label">${esc(s.label)}</dt>
-<dd class="stat__value" data-count="${s.value}">${s.value}</dd>
+<dd class="stat__value"><span data-count="${s.value}">${s.value}</span>${s.suffix ?? ''}</dd>
 </div>`,
 )}
 </dl>
+<div class="hero__profiles">
+${extLink(profile.linkedin, 'LinkedIn')}
+${extLink(profile.github, 'GitHub')}
+${extLink(profile.huggingFace, 'Hugging Face')}
+</div>
 </div>
 </div>
 </section>`;

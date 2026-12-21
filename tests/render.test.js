@@ -79,10 +79,19 @@ test('planned "up next" items stay hidden unless enabled', () => {
 });
 
 test('hero stats are derived from the data', () => {
-  const [completed, years, classes] = heroStats(ctx);
-  assert.equal(completed.value, data.projects.filter((p) => p.status === 'completed').length);
-  assert.equal(years.value, 2026 - 2023);
-  assert.equal(classes.value, 61);
+  const [total, years, records] = heroStats(ctx);
+  assert.equal(total.value, data.projects.length);
+  assert.equal(years.value, ctx.year - data.profile.experienceSince);
+  assert.ok(page.includes('<span data-count="3">3</span>+'));
+  assert.equal(records.value, Math.floor(data.lankaTourRecords / 1000));
+  assert.ok(page.includes('<span data-count="20">20</span>K+'));
+});
+
+test('hero links to all three profiles below the stats', () => {
+  const links = page.split('class="hero__profiles">')[1].split('</div>')[0];
+  for (const url of [data.profile.linkedin, data.profile.github, data.profile.huggingFace]) {
+    assert.ok(links.includes(`href="${url}"`));
+  }
 });
 
 test('progress bar only appears once every step state is confirmed', () => {

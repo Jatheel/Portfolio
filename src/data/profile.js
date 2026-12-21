@@ -44,7 +44,7 @@ export const profile = {
   cvFile: null,
   // Image id in public/img/; until then a monogram avatar is drawn.
   photo: null,
-  teachingSince: 2023,
+  experienceSince: 2023,
 };
 
 export const nowBuilding = {
@@ -69,6 +69,8 @@ export const nowBuilding = {
   modelUrl: 'https://huggingface.co/JatheelMHD/circuitcoach-yolo26n',
   repoUrl: 'https://github.com/Jatheel/circuitcoach-ai',
 };
+
+export const lankaTourRecords = 20458;
 
 /** @type {Project[]} */
 export const projects = [
@@ -151,7 +153,7 @@ export const projects = [
       problem: 'How does seasonal demand vary across source markets?',
       role: 'Individual academic project.',
       approach: [
-        'Prepared 20,458 market-month observations from nine Sri Lanka Tourism Development Authority workbooks. All 107 monthly totals reconcile with the source reports.',
+        `Prepared ${lankaTourRecords.toLocaleString('en-US')} market-month observations from nine Sri Lanka Tourism Development Authority workbooks. All 107 monthly totals reconcile with the source reports.`,
         'Compared nine forecasting approaches and combined CatBoost with a seasonal-growth baseline.',
       ],
       limitations: ['Forecasts assume the previous monthly arrival totals are available.'],

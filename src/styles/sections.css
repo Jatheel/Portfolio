@@ -163,6 +163,14 @@
   margin: var(--s-4) 0 var(--s-5);
 }
 
+.hero__profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  margin-top: var(--s-3);
+  font-size: var(--fs-sm);
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -257,6 +265,11 @@
 
   .hero__ctas .btn {
     padding-inline: var(--s-1);
+  }
+
+  .hero__profiles {
+    justify-content: center;
+    column-gap: var(--s-2);
   }
 
   .stats {
