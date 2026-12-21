@@ -41,7 +41,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/jatheelmhd',
   huggingFace: 'https://huggingface.co/JatheelMHD',
   github: 'https://github.com/Jatheel',
-  cvFile: null,
+  cvFile: '/cv/Mohamed_Jatheel_CV.pdf',
   // Image id in public/img/; until then a monogram avatar is drawn.
   photo: null,
   experienceSince: 2023,
