@@ -139,7 +139,8 @@ export function securityHeaders() {
 
         return html.replace(
           /<meta charset="utf-8" \/>/,
-          (m) => `${m}\n<meta http-equiv="Content-Security-Policy" content="${csp}">\n${stylePreload}\n${preloads}`,
+          (m) =>
+            `${m}\n<meta http-equiv="Content-Security-Policy" content="${csp}">\n${stylePreload}\n${preloads}`,
         );
       },
     },
