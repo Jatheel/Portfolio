@@ -10,7 +10,7 @@ import {
   icon,
   CATEGORY_LABEL,
 } from './util.js';
-import { renderCaseStudies } from './caseStudy.js';
+import { renderCaseStudies, renderMetrics } from './caseStudy.js';
 
 /** @typedef {import('./index.js').RenderContext} RenderContext */
 /** @typedef {import('../data/types.js').Project} Project */
@@ -37,9 +37,10 @@ ${each(
  * @param {Project} p @param {RenderContext} ctx
  */
 function card(p, ctx) {
+  const opening = `<li class="project-card card card--trace reveal${p.featured ? ' project-card--featured' : ''}" data-project="${esc(p.id)}" data-category="${esc(p.category)}">
+<article class="project-card__body" aria-labelledby="card-${esc(p.id)}">`;
   if (p.summaryOnly) {
-    return `<li class="project-card card card--trace reveal" data-project="${esc(p.id)}" data-category="${esc(p.category)}">
-<article class="project-card__body" aria-labelledby="card-${esc(p.id)}">
+    return `${opening}
 <h3 class="project-card__title" id="card-${esc(p.id)}">${esc(p.title)}</h3>
 <p class="project-card__summary">${esc(p.summary)}</p>
 </article>
@@ -49,8 +50,7 @@ function card(p, ctx) {
     ? ctx.picture(`projects/${p.cover}`, `${p.title} screenshot`, 'project-card__cover')
     : '';
   const links = p.links.map((l) => extLink(l.url, l.label, 'link project-card__ext')).join('');
-  return `<li class="project-card card card--trace reveal${p.featured ? ' project-card--featured' : ''}" data-project="${esc(p.id)}" data-category="${esc(p.category)}">
-<article class="project-card__body" aria-labelledby="card-${esc(p.id)}">
+  return `${opening}
 ${cover}
 <header class="project-card__meta">
 ${statusBadge(p.status)}
@@ -64,6 +64,7 @@ ${isSet(p.period) ? `<span class="project-card__period">${esc(p.period)}</span>`
   }</h3>
 <p class="project-card__subtitle">${esc(p.subtitle)}</p>
 <p class="project-card__summary">${esc(p.summary)}</p>
+${renderMetrics(p, true)}
 <ul class="tags" role="list" aria-label="Technologies">${each(confirmed(p.tech), (t) => `<li class="tag">${esc(t)}</li>`)}</ul>
 <footer class="project-card__foot">
 ${p.caseStudy ? `<span class="project-card__cta" aria-hidden="true">Case study ${icon('arrow')}</span>` : ''}
@@ -90,9 +91,10 @@ export function renderProjects(ctx) {
   // Planned projects never sit among completed work.
   const shown = ctx.data.projects.filter((p) => p.status !== 'planned');
   const body = `${filterBar(shown)}
-<ul class="projects" role="list" data-project-list>
+<ul class="projects" role="list" id="project-list" data-project-list>
 ${each(shown, (p) => card(p, ctx))}
 </ul>
+<button type="button" class="btn btn--ghost projects-toggle" data-project-toggle aria-controls="project-list" aria-expanded="false" hidden>More projects</button>
 ${upNextList(ctx)}
 ${renderCaseStudies(shown)}`;
   return section({

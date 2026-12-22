@@ -20,7 +20,7 @@ export const profile = {
     'APIs with FastAPI',
   ],
   intro:
-    "I'm a third-year AI undergraduate at the University of Moratuwa and a robotics tutor at Wisdom Campus. My work in AI spans computer vision, forecasting and language models.",
+    "I'm a third-year AI undergraduate at the University of Moratuwa, a former AI engineering intern and a robotics tutor at Wisdom Campus. I build AI systems for computer vision, forecasting and language tasks.",
   about: [
     "I'm studying for a BSc (Hons) in Artificial Intelligence at the University of Moratuwa's Faculty of Information Technology. I like taking an idea all the way from research and architecture to a working app with an API and an interface.",
     "I've applied that approach to computer vision and forecasting, building tools that identify electronic components in photos and predict tourism demand in Sri Lanka. During my AI engineering internship, I used LangChain and LangGraph to build an assistant that cites its sources. I’ve worked with many different sensors across my robotics projects. At Wisdom Campus, I teach beginners how to turn sensor readings into movement with Arduino.",
@@ -44,7 +44,6 @@ export const profile = {
   cvFile: '/cv/Mohamed_Jatheel_CV.pdf',
   // Image id in public/img/; until then a monogram avatar is drawn.
   photo: null,
-  experienceSince: 2023,
 };
 
 export const nowBuilding = {
@@ -52,7 +51,7 @@ export const nowBuilding = {
   title: 'CircuitCoach AI',
   status: /** @type {const} */ ('ongoing'),
   started: 'Nov 2026',
-  line: "Point a phone camera at a box of parts and get each component's name and what it does.",
+  line: "Upload a photo of your parts to see each component's name and learn what it does.",
   dataset: { name: 'ElectroCom61', images: 2121, classes: 61, licence: 'CC BY 4.0' },
   /** @type {import('./types.js').Step[]} */
   steps: [
@@ -69,6 +68,11 @@ export const nowBuilding = {
   modelUrl: 'https://huggingface.co/JatheelMHD/circuitcoach-yolo26n',
   repoUrl: 'https://github.com/Jatheel/circuitcoach-ai',
 };
+
+/** @param {string} measuredOn @param {Record<string,string>} scores */
+function evaluation(measuredOn, scores) {
+  return Object.entries(scores).map(([name, value]) => ({ name, value, measuredOn }));
+}
 
 export const lankaTourRecords = 20458;
 
@@ -100,9 +104,13 @@ export const projects = [
       { label: 'Model on Hugging Face', url: nowBuilding.modelUrl },
       { label: 'GitHub', url: nowBuilding.repoUrl },
     ],
-    metrics: [
-      { name: 'mAP@0.50', value: '95.78%', measuredOn: '230 held-out ElectroCom61 images' },
-    ],
+    evaluationNote: 'Test images come from the same lab as the training data.',
+    metrics: evaluation('YOLO26n · 230 held-out ElectroCom61 test images', {
+      'mAP@0.50': '95.78%',
+      'mAP@0.50:0.95': '64.88%',
+      Precision: '92.62%',
+      Recall: '94.00%',
+    }),
     caseStudy: {
       problem:
         "Beginners often have a box of parts they can't name. CircuitCoach answers the first question a learner asks — 'what is this part?' — and then explains it.",
@@ -116,7 +124,7 @@ export const projects = [
         'Track and count parts in video with OpenCV and ByteTrack',
       ],
       limitations: [
-        'All training photos come from one lab, so accuracy on other desks will be lower',
+        'Performance on phone photos from other settings has yet to be measured.',
         'Recognises components only — it does not check circuits, wiring or electrical safety',
       ],
       next: [
@@ -135,7 +143,7 @@ export const projects = [
     category: 'ml',
     featured: true,
     summary:
-      'Explore monthly tourist arrivals and one-month-ahead forecasts for 20 major source markets.',
+      'I combined nine tourism workbooks into a monthly dataset to forecast arrivals from 20 major source markets one month ahead.',
     tech: ['Streamlit', 'CatBoost', 'Python'],
     links: [
       { label: 'Try the dashboard', url: 'https://lankatour.streamlit.app/' },
@@ -149,6 +157,14 @@ export const projects = [
       },
       { label: 'Source on GitHub', url: 'https://github.com/Jatheel/lankaTour' },
     ],
+    evaluationNote:
+      'Retrospective one-month-ahead results. 2026 data was inspected during development.',
+    metrics: evaluation('CatBoost + seasonal-growth ensemble', {
+      'Validation WAPE': '17.98%',
+      '2026 WAPE': '16.28%',
+      'R²': '0.949',
+      MAE: '1,297 arrivals',
+    }),
     caseStudy: {
       problem: 'How does seasonal demand vary across source markets?',
       role: 'Individual academic project.',
@@ -161,39 +177,42 @@ export const projects = [
     },
   },
   {
-    id: 'secure-file-sharing',
-    title: 'Secure Cloud File Sharing with Tamper-Evident Audit Log',
-    subtitle: 'Full-stack file sharing with access control and a hash-linked audit log',
+    id: 'smartdesk',
+    title: 'SmartDesk',
+    subtitle: 'Local-first productivity assistant',
     status: 'completed',
     category: 'fullstack',
     featured: true,
     summary:
-      'A beta file-sharing prototype with role-based access, expiring share links, instant revocation and a SHA-256 hash-linked audit log that makes tampering detectable.',
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'bcrypt', 'SHA-256'],
-    links: [
-      { label: 'Try the beta', url: 'https://secure-cloud-file-sharing.vercel.app' },
-      { label: 'GitHub', url: 'https://github.com/Jatheel/secure-cloud-file-sharing' },
-    ],
-    // "Secure" in the title is the project's name; the repo link is its evidence.
-    evidence: [{ claim: 'secure', url: 'https://github.com/Jatheel/secure-cloud-file-sharing' }],
+      'SmartDesk combines OS, IDE, browser and Google Calendar activity into one timeline. A dashboard, recommendations and reports help developers see where their time went. Data stays on the device.',
+    tech: ['Python', 'FastAPI', 'SQLite', 'Electron', 'React', 'TypeScript'],
+    links: [],
     caseStudy: {
       problem:
-        'Shared files need clear control over who can access them and a record nobody can quietly edit.',
-      role: 'Solo project.',
+        'Developers switch between editors, browsers and meetings throughout the day. Each app records only part of the story.',
+      role: 'On a team of five, I built most of the Electron and React app and most of the backend that merges sessions.',
       approach: [
-        'Hash-linked audit records for every upload, share, download and revocation',
-        'Token-based sharing with optional expiry and recipient-only downloads',
-        "Client-side SHA-256 check so recipients can confirm a file wasn't altered",
-        'JWT auth, bcrypt hashing, role-based access control and admin approval of new accounts',
+        'I built the VS Code and browser extensions to capture activity alongside OS events and Google Calendar entries.',
+        'I built the 74-rule recommendation engine and the report generator.',
       ],
-      limitations: ['Centralised, hash-linked log — not a decentralised blockchain'],
+      architecture:
+        'The FastAPI backend merges activity into a timeline stored locally in SQLite. The desktop app presents the timeline, recommendations and reports.',
+      architectureFlow: [
+        'OS, IDE, browser and calendar',
+        'FastAPI session merging',
+        'Local SQLite timeline',
+        'Dashboard, recommendations and reports',
+      ],
+      challenge:
+        'When the backend stopped running, SmartDesk credited the gap to the last open window. I added a heartbeat to cap session durations and repaired the affected historical records.',
+      limitations: ['The recommendation rules have not been benchmarked.'],
       next: [],
     },
   },
   {
     id: 'yaml-spec-assistant',
     title: 'AI YAML Specification Assistant',
-    subtitle: 'LLM / RAG documentation agent',
+    subtitle: 'RAG assistant built during my AI engineering internship',
     status: 'completed',
     category: 'genai',
     featured: true,
@@ -245,23 +264,8 @@ export const projects = [
         'Demo configuration: open CORS and no authentication',
         'No retrieval benchmark yet',
       ],
-      next: [
-        'Labelled evaluation set (recall@k, groundedness)',
-        'API tests',
-        'Make CI fail on test failures',
-      ],
+      next: ['Labelled evaluation set (recall@k, groundedness)', 'API tests'],
     },
-  },
-  {
-    id: 'smartdesk',
-    title: 'SmartDesk',
-    status: 'completed',
-    category: 'genai',
-    summaryOnly: true,
-    summary:
-      'Collects developer activity signals, merges them into one timeline and turns focus and idle patterns into recommendations and reports.',
-    tech: [],
-    links: [],
   },
   {
     id: 'dengue-dashboard',
@@ -270,16 +274,55 @@ export const projects = [
     status: 'completed',
     category: 'ml',
     featured: false,
-    summary: 'Explore weekly cases and estimate next-week risk for 25 districts.',
+    summary:
+      'This educational prototype predicts low, medium or high dengue risk for the coming week in all 25 districts of Sri Lanka.',
     tech: ['Python', 'Streamlit', 'Random Forest', 'XGBoost', 'LightGBM', 'CatBoost'],
     links: [{ label: 'GitHub', url: 'https://github.com/Jatheel/DengueDashboard' }],
+    evaluationNote: 'Trained on 2006–2023 data for an educational prototype.',
+    metrics: evaluation('LightGBM · 2024–2025 test set', {
+      Accuracy: '70.25%',
+      'Macro F1': '0.654',
+      'High-risk recall': '71.73%',
+    }),
     caseStudy: {
       problem: 'Seasonal risk thresholds differ by district.',
       role: 'Solo project.',
       approach: [
-        'Derived thresholds from training years and evaluated predictions on 2024 and 2025 observations.',
+        'I set risk thresholds from each district’s own history and compared eight classifiers trained on 2006–2023 data and tested on 2024–2025 data.',
       ],
-      limitations: ['Educational prototype for retrospective analysis.'],
+      limitations: [
+        'For education and retrospective analysis only. Do not use this dashboard for public health warnings.',
+      ],
+      next: [],
+    },
+  },
+  {
+    id: 'secure-file-sharing',
+    title: 'Secure Cloud File Sharing with Tamper-Evident Audit Log',
+    subtitle: 'Full-stack file sharing with access control and a hash-linked audit log',
+    status: 'completed',
+    category: 'fullstack',
+    featured: false,
+    summary:
+      'A beta file-sharing prototype with role-based access, expiring share links, instant revocation and a SHA-256 hash-linked audit log that makes tampering detectable.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'bcrypt', 'SHA-256'],
+    links: [
+      { label: 'Try the beta', url: 'https://secure-cloud-file-sharing.vercel.app' },
+      { label: 'GitHub', url: 'https://github.com/Jatheel/secure-cloud-file-sharing' },
+    ],
+    // "Secure" in the title is the project's name; the repo link is its evidence.
+    evidence: [{ claim: 'secure', url: 'https://github.com/Jatheel/secure-cloud-file-sharing' }],
+    caseStudy: {
+      problem:
+        'Shared files need clear control over who can access them and a record nobody can quietly edit.',
+      role: 'Solo project.',
+      approach: [
+        'Hash-linked audit records for every upload, share, download and revocation',
+        'Token-based sharing with optional expiry and recipient-only downloads',
+        "Client-side SHA-256 check so recipients can confirm a file wasn't altered",
+        'JWT auth, bcrypt hashing, role-based access control and admin approval of new accounts',
+      ],
+      limitations: ['Centralised, hash-linked log — not a decentralised blockchain'],
       next: [],
     },
   },
@@ -309,7 +352,7 @@ export const projects = [
     category: 'hardware',
     featured: false,
     summary:
-      'A rule-based system under development for selecting sensors for indoor mobile robots.',
+      'SensorMind uses CLIPS rules to recommend sensors and sensor fusion setups for indoor mobile robots and explain each choice.',
     tech: ['CLIPS', 'Python'],
     links: [{ label: 'GitHub', url: 'https://github.com/Jatheel/SensorMind' }],
     caseStudy: {
@@ -322,14 +365,37 @@ export const projects = [
   },
   {
     id: 'warehouse-bot',
-    title: 'Automated Warehouse Management Bot',
+    title: 'NavStack',
+    subtitle: 'Autonomous modular warehouse robot',
     status: 'completed',
-    category: 'automation',
-    summaryOnly: true,
+    category: 'hardware',
+    featured: false,
     summary:
-      'A Python tool that keeps inventory and stock records up to date with rule-based automation and input validation that catches bad entries before they are saved.',
-    tech: [],
+      'An ESP32 robot designed to carry, move and lift items weighing up to 1 kg. A web dashboard provides remote control and live position and load monitoring.',
+    tech: [
+      'ESP32',
+      'Arduino',
+      'MQTT (Mosquitto)',
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'IR sensors',
+      'MPU6050',
+    ],
     links: [],
+    caseStudy: {
+      problem:
+        'Move and lift warehouse items while giving an operator a live view of the robot’s position and load.',
+      role: 'In a first-year team of five, I built the dashboard and communications, helped build the robot and rack, and coordinated tasks.',
+      approach: [
+        'I wrote the ESP32 Wi-Fi code, configured the Mosquitto broker and implemented MQTT messaging for remote control and monitoring.',
+        'I built the web dashboard, logged sensor data and implemented IR obstacle detection.',
+      ],
+      limitations: [
+        'The 1 kg payload is a design target. A measured lifting capacity is unavailable.',
+      ],
+      next: [],
+    },
   },
 ];
 
@@ -380,10 +446,10 @@ export const experience = [
 /** @type {import('./types.js').Role[]} */
 export const leadership = [
   {
-    title: 'Chairperson, Tech Bytes',
+    title: 'Chairperson, Weekly Tech Bytes on Medium',
     org: 'Rotaract Club of University of Moratuwa',
     description:
-      'Led a weekly technology session series: chose topics, coordinated speakers and ran each session.',
+      "Ran Weekly Tech Bytes, an article series; reviewed writers' pieces with the team and published them.",
   },
   {
     title: "University of Moratuwa Mannar Students' Association",

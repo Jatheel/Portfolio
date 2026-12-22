@@ -25,6 +25,17 @@ ${inner}
 </section>`;
 }
 
+/** @param {Project} p @param {boolean} [preview] */
+export function renderMetrics(p, preview = false) {
+  if (!p.metrics?.length) return '';
+  const scores = preview ? p.metrics.slice(0, 2) : p.metrics;
+  return `<figure class="results">
+<figcaption>${esc(scores[0].measuredOn)}</figcaption>
+<dl class="results__grid">${each(scores, (m) => `<div><dt>${esc(m.name)}</dt><dd>${esc(m.value)}</dd></div>`)}</dl>
+${p.evaluationNote ? `<p><em>${esc(p.evaluationNote)}</em></p>` : ''}
+</figure>`;
+}
+
 /** @param {unknown[]} items */
 function bullets(items) {
   const list = confirmed(/** @type {any[]} */ (items ?? []));
@@ -39,7 +50,7 @@ function para(text) {
 /** @param {string[]} [flow] */
 function flowDiagram(flow) {
   if (!flow?.length) return '';
-  return `<ol class="flow" aria-label="Request flow">${each(
+  return `<ol class="flow" aria-label="System flow">${each(
     flow,
     (step, i) =>
       `<li class="flow__step">${esc(step)}</li>${i < flow.length - 1 ? '<li class="flow__arrow" aria-hidden="true">→</li>' : ''}`,
@@ -65,6 +76,8 @@ ${block(`cs-${pid}-problem`, 'Problem', para(cs.problem))}
 ${block(`cs-${pid}-role`, 'My role', para(cs.role))}
 ${block(`cs-${pid}-approach`, 'Approach', bullets(cs.approach))}
 ${block(`cs-${pid}-arch`, 'Architecture', `${para(cs.architecture)}${flowDiagram(cs.architectureFlow)}`)}
+${block(`cs-${pid}-challenge`, 'Engineering challenge', para(cs.challenge))}
+${block(`cs-${pid}-results`, 'Evaluation results', renderMetrics(p))}
 ${block(`cs-${pid}-testing`, 'Testing', para(cs.testing))}
 ${block(`cs-${pid}-limits`, 'Limitations', bullets(cs.limitations))}
 ${block(`cs-${pid}-next`, 'Next', bullets(cs.next))}

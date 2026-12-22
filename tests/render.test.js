@@ -55,12 +55,23 @@ test('privacy: phone is hidden by default, no WhatsApp link', () => {
   assert.ok(!/wa\.me|whatsapp/i.test(page));
 });
 
-test('private projects show summaries without links or case studies', () => {
+test('the four featured cards lead the project grid in priority order', () => {
+  const cards = [...page.matchAll(/<li class="([^"]+)" data-project="([^"]+)"/g)];
+  const featured = cards.filter(([, classes]) => classes.includes('project-card--featured'));
+  assert.deepEqual(featured, cards.slice(0, 4));
+  assert.deepEqual(
+    featured.map(([, , id]) => id),
+    ['circuitcoach-ai', 'lankatour-ai', 'smartdesk', 'yaml-spec-assistant'],
+  );
+});
+
+test('team projects open case studies without external links', () => {
   for (const id of ['smartdesk', 'warehouse-bot']) {
     const card = page.split(`data-project="${id}"`)[1].split('</article>')[0];
     assert.match(card, /project-card__summary/);
-    assert.doesNotMatch(card, /href=|data-open-project|class="tags"/);
-    assert.ok(!page.includes(`id="project/${id}"`));
+    assert.match(card, /data-open-project/);
+    assert.doesNotMatch(card, /https:/);
+    assert.ok(page.includes(`id="project/${id}"`));
   }
 });
 
@@ -79,10 +90,16 @@ test('planned "up next" items stay hidden unless enabled', () => {
 });
 
 test('hero stats are derived from the data', () => {
-  const [total, years, records] = heroStats(ctx);
+  const [total, records] = heroStats(ctx);
   assert.equal(total.value, data.projects.length);
-  assert.equal(years.value, ctx.year - data.profile.experienceSince);
-  assert.ok(page.includes('<span data-count="3">3</span>+'));
+  assert.doesNotMatch(page, /Teaching since/);
+  assert.doesNotMatch(page, /years of experience|Seeking a paid/i);
+  assert.equal(new Set(data.profile.roles).size, data.profile.roles.length);
+  for (const number of ['06', '07'])
+    assert.equal(
+      page.split('class="step__pad" aria-hidden="true">' + number + '</span>').length,
+      2,
+    );
   assert.equal(records.value, Math.floor(data.lankaTourRecords / 1000));
   assert.ok(page.includes('<span data-count="20">20</span>K+'));
 });
@@ -129,4 +146,19 @@ test('demo button appears only when demoLive and a URL are set', () => {
     },
   });
   assert.ok(renderSections(live).includes('Try the live demo'));
+});
+
+test('case studies show only documented results with evaluation context', () => {
+  for (const p of data.projects) {
+    const article = page.split(`data-case-study="${p.id}"`)[1].split('</article>')[0];
+    const count = { 'circuitcoach-ai': 4, 'lankatour-ai': 4, 'dengue-dashboard': 3 }[p.id] ?? 0;
+    assert.equal(article.match(/<dd>/g)?.length ?? 0, count, p.id);
+    if (count) {
+      assert.ok(article.includes(p.evaluationNote ?? 'missing note'));
+      for (const m of p.metrics ?? [])
+        assert.ok(
+          article.includes(m.measuredOn) && article.includes(m.name) && article.includes(m.value),
+        );
+    }
+  }
 });

@@ -15,6 +15,7 @@
  * @property {string[]} approach         3–6 bullets
  * @property {string} [architecture]     one paragraph
  * @property {string[]} [architectureFlow] optional left-to-right flow of components
+ * @property {string} [challenge]
  * @property {string} [testing]          how it was tested/evaluated; omitted if not done
  * @property {string[]} limitations      honest limits — at least 1
  * @property {Array<Confirmable>} next   next steps
@@ -35,6 +36,7 @@
  * @property {Array<Confirmable>} tech
  * @property {Link[]} links
  * @property {CaseStudy} [caseStudy]
+ * @property {string} [evaluationNote]
  * @property {{ name: string, value: string, measuredOn: string }[]} [metrics]
  * @property {string} [cover]            image id in public/img/projects
  * @property {Evidence[]} [evidence]     links that back a strong word used in this project
