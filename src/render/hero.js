@@ -60,9 +60,10 @@ ${banks.join('')}
  * @param {RenderContext} ctx
  */
 export function heroStats(ctx) {
-  const { projects, lankaTourRecords } = ctx.data;
+  const { projects, profile, lankaTourRecords } = ctx.data;
   return [
     { value: projects.length, label: 'total projects' },
+    { value: profile.modelsEvaluatedMinimum, suffix: '+', label: 'models evaluated' },
     { value: Math.floor(lankaTourRecords / 1000), suffix: 'K+', label: 'data records processed' },
   ];
 }

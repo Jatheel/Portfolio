@@ -90,8 +90,10 @@ test('planned "up next" items stay hidden unless enabled', () => {
 });
 
 test('hero stats are derived from the data', () => {
-  const [total, records] = heroStats(ctx);
+  const [total, models, records] = heroStats(ctx);
   assert.equal(total.value, data.projects.length);
+  assert.deepEqual(models, { value: 15, suffix: '+', label: 'models evaluated' });
+  assert.ok(page.includes('<span data-count="15">15</span>+'));
   assert.doesNotMatch(page, /Teaching since/);
   assert.doesNotMatch(page, /years of experience|Seeking a paid/i);
   assert.equal(new Set(data.profile.roles).size, data.profile.roles.length);

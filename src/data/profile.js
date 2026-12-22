@@ -44,6 +44,8 @@ export const profile = {
   cvFile: '/cv/Mohamed_Jatheel_CV.pdf',
   // Image id in public/img/; until then a monogram avatar is drawn.
   photo: null,
+  // Conservative count across 9 LankaTour forecasts (including baselines), 8 dengue classifiers and YOLO26n.
+  modelsEvaluatedMinimum: 15,
 };
 
 export const nowBuilding = {
