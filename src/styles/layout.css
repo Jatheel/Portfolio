@@ -47,9 +47,15 @@ main,
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--veil);
-  backdrop-filter: blur(10px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 800px) {
+  .site-header {
+    background: var(--veil);
+    backdrop-filter: blur(10px);
+  }
 }
 
 .site-header__inner {

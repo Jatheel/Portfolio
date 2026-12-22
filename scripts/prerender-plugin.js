@@ -2,7 +2,7 @@
 /**
  * Vite plugin: renders every section from src/data/profile.js into index.html at build time
  * (and on each dev request), so the page is complete without JavaScript. In production it also
- * preloads the two main font files, adds a hash-based Content-Security-Policy and emits
+ * preloads the hero fonts, adds a hash-based Content-Security-Policy and emits
  * robots.txt and sitemap.xml.
  */
 import { createHash } from 'node:crypto';
@@ -14,6 +14,7 @@ const MARKERS = ['HEAD', 'HEADER', 'SECTIONS', 'FOOTER', 'DIALOGS'];
 const PRELOAD_FONTS = [
   /ibm-plex-sans-latin-400-normal[^/]*\.woff2$/,
   /sora-latin-700-normal[^/]*\.woff2$/,
+  /jetbrains-mono-latin-500-normal[^/]*\.woff2$/,
 ];
 
 /**
@@ -108,6 +109,11 @@ export function securityHeaders() {
       order: 'post',
       handler(html, ctx) {
         const assets = Object.keys(ctx.bundle ?? {});
+        // Start the entry stylesheet before fonts without blocking the theme bootstrap script.
+        const stylesheet = html.match(/<link rel="stylesheet"[^>]*href="([^"]+)"/)?.[1];
+        const stylePreload = stylesheet
+          ? `<link rel="preload" href="${stylesheet}" as="style" crossorigin>`
+          : '';
         const preloads = PRELOAD_FONTS.map((re) => assets.find((a) => re.test(a)))
           .filter(Boolean)
           .map((f) => `<link rel="preload" href="./${f}" as="font" type="font/woff2" crossorigin>`)
@@ -133,7 +139,7 @@ export function securityHeaders() {
 
         return html.replace(
           /<meta charset="utf-8" \/>/,
-          (m) => `${m}\n<meta http-equiv="Content-Security-Policy" content="${csp}">\n${preloads}`,
+          (m) => `${m}\n<meta http-equiv="Content-Security-Policy" content="${csp}">\n${stylePreload}\n${preloads}`,
         );
       },
     },

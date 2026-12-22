@@ -13,6 +13,7 @@
 
 .hero__chip {
   position: relative;
+  contain: layout paint;
   display: grid;
   place-items: center;
   width: 180px;
@@ -58,7 +59,7 @@
   stroke-dashoffset: -45;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
   .chip__pulse {
     animation: chip-signal 4s linear infinite;
   }
@@ -188,6 +189,7 @@
 }
 
 .stat__value {
+  contain: layout;
   margin: 0;
   font-family: var(--font-mono);
   font-weight: 500;
@@ -248,7 +250,6 @@
 
   .hero__intro {
     font-size: var(--fs-body);
-    text-wrap: pretty;
   }
 
   .hero__rotator {

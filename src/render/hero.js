@@ -36,17 +36,27 @@ function avatar(ctx) {
 /** Seven copper leads per edge carry signals away from the chip. */
 function chipTraces() {
   const banks = [0, 90, 180, 270].map((angle, side) => {
+    const pads = [];
+    const pulses = [];
     const leads = Array.from({ length: 7 }, (_, i) => {
       const y = 178 + i * 24;
       const bend = (i + side) % 3 === 0 ? 5 : 0;
       const end = 38 + ((i * 17 + side * 11) % 62);
       const path = `M 154 ${y} h -28 l -8 ${bend} H ${end}`;
-      return `<path d="${path}" class="chip__trace"/>
-<path d="${path}" class="chip__nodes"/>
-<circle cx="${end}" cy="${y + bend}" r="2.8" fill="currentColor"/>
-${(i + side) % 3 === 1 ? `<path d="${path}" pathLength="100" class="chip__pulse chip__pulse--${i + side}"/>` : ''}`;
-    });
-    return `<g transform="rotate(${angle} 250 250)">${leads.join('')}</g>`;
+      // Round caps turn zero-length segments into dots, all in one path per side.
+      pads.push(`M${end} ${y + bend}h0`);
+      if ((i + side) % 3 === 1) {
+        pulses.push(
+          `<path d="${path}" pathLength="100" class="chip__pulse chip__pulse--${i + side}"/>`,
+        );
+      }
+      return path;
+    }).join('');
+    return `<g transform="rotate(${angle} 250 250)">
+<path d="${leads}" class="chip__trace"/>
+<path d="${leads}" class="chip__nodes"/>
+<path d="${pads.join('')}" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"/>
+${pulses.join('')}</g>`;
   });
   return `<svg aria-hidden="true" viewBox="0 0 500 500" class="chip__traces" fill="none">
 ${banks.join('')}

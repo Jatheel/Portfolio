@@ -20,7 +20,10 @@
           t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         d.setAttribute('data-theme', t);
-        if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (
+          !seen &&
+          matchMedia('(min-width: 800px) and (prefers-reduced-motion: no-preference)').matches
+        ) {
           d.classList.add('is-booting');
         }
       })();

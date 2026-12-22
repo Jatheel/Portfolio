@@ -12,12 +12,17 @@ export function initCounters() {
     if (!Number.isFinite(target) || target <= 0) return;
     const start = performance.now();
     const duration = 900;
+    let previous = target;
     /** @param {number} now */
     const tick = (now) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - (1 - t) ** 3;
-      el.textContent = String(Math.round(target * eased));
-      if (t < 1) requestAnimationFrame(tick);
+      const value = Math.round(target * eased);
+      if (value !== previous) {
+        el.textContent = String(value);
+        previous = value;
+      }
+      if (value < target) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   };
