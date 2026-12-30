@@ -23,7 +23,7 @@ export const profile = {
     "I'm a third-year AI undergraduate at the University of Moratuwa, a former AI engineering intern and a robotics tutor at Wisdom Campus. I build AI systems for computer vision, forecasting and language tasks.",
   about: [
     "I'm studying for a BSc (Hons) in Artificial Intelligence at the University of Moratuwa's Faculty of Information Technology. I like taking an idea all the way from research and architecture to a working app with an API and an interface.",
-    "I've applied that approach to computer vision and forecasting, building tools that identify electronic components in photos and predict tourism demand in Sri Lanka. During my AI engineering internship, I used LangChain and LangGraph to build an assistant that cites its sources. I’ve worked with many different sensors across my robotics projects. At Wisdom Campus, I teach beginners how to turn sensor readings into movement with Arduino.",
+    "I've applied that approach to computer vision and forecasting, building tools that identify electronic components in photos and predict tourism demand in Sri Lanka. During my AI engineering internship, I used LangChain and LangGraph to build an assistant that cites its sources. At Wisdom Campus, I teach school students how to use Arduino to control motors with sensor readings.",
   ],
   focusAreas: [
     'Computer vision & deep learning',
@@ -368,13 +368,17 @@ export const projects = [
   {
     id: 'warehouse-bot',
     title: 'NavStack',
-    subtitle: 'Autonomous modular warehouse robot',
+    subtitle: 'Rail-guided warehouse robot and 3D simulation',
     status: 'completed',
     category: 'hardware',
     featured: false,
     summary:
-      'An ESP32 robot designed to carry, move and lift items weighing up to 1 kg. A web dashboard provides remote control and live position and load monitoring.',
+      'Our five-person university team built a rail-guided robot that lifts cartons onto shelves. A Python simulation tests routing and docking across 36 storage slots.',
     tech: [
+      'Python',
+      'MuJoCo',
+      'A*',
+      'PPO',
       'ESP32',
       'Arduino',
       'MQTT (Mosquitto)',
@@ -384,16 +388,30 @@ export const projects = [
       'IR sensors',
       'MPU6050',
     ],
-    links: [],
+    links: [
+      {
+        label: 'Watch video',
+        url: 'https://drive.google.com/file/d/10ZCNjdmuD0XwNBWq6MrIfMGrBbGruxIU/view?usp=sharing',
+      },
+    ],
+    metrics: evaluation('MuJoCo simulation with temporary rail blockages', {
+      'Storage and return jobs completed': '100/100',
+      'Route replans': '120',
+      'Mean cycle time': '42.99 s',
+    }),
+    evaluationNote: 'Cycle time includes pickup, waiting, storage and return in simulated time.',
     caseStudy: {
       problem:
-        'Move and lift warehouse items while giving an operator a live view of the robot’s position and load.',
-      role: 'In a first-year team of five, I built the dashboard and communications, helped build the robot and rack, and coordinated tasks.',
+        'How can a robot move cartons to different shelf heights and still reach its destination when a rail is blocked?',
+      role: 'For the first-year prototype, I built the dashboard and communications, helped build the robot and rack, and coordinated tasks.',
       approach: [
+        'A carrier travels along horizontal rails. At the rack, a lifter climbs to the assigned shelf and extends its forks to place the carton.',
         'I wrote the ESP32 Wi-Fi code, configured the Mosquitto broker and implemented MQTT messaging for remote control and monitoring.',
         'I built the web dashboard, logged sensor data and implemented IR obstacle detection.',
+        'The MuJoCo simulation models three lanes and 12 racks. A* reroutes the robot around blocked rails, and a pretrained PPO policy controls the final approach to the rack.',
       ],
       limitations: [
+        'The benchmark measures simulated performance. Physical cycle times and completion rates remain unverified.',
         'The 1 kg payload is a design target. A measured lifting capacity is unavailable.',
       ],
       next: [],
@@ -427,7 +445,7 @@ export const experience = [
     period: 'Oct 2026 – present',
     type: 'Part-time',
     description:
-      'Teach Arduino-based robotics projects to beginners, from wiring sensors and motors to writing the code that drives them.',
+      'Help school students complete microcontroller and IoT projects by teaching them to wire sensors and motors, write Arduino code and test their builds.',
   },
   {
     group: 'Teaching',

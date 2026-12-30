@@ -65,12 +65,22 @@ test('the four featured cards lead the project grid in priority order', () => {
   );
 });
 
-test('team projects open case studies without external links', () => {
+test('team projects open case studies and only NavStack links to its video', () => {
   for (const id of ['smartdesk', 'warehouse-bot']) {
     const card = page.split(`data-project="${id}"`)[1].split('</article>')[0];
     assert.match(card, /project-card__summary/);
     assert.match(card, /data-open-project/);
-    assert.doesNotMatch(card, /https:/);
+    if (id === 'warehouse-bot') {
+      const video =
+        'https://drive.google.com/file/d/10ZCNjdmuD0XwNBWq6MrIfMGrBbGruxIU/view?usp=sharing';
+      const study = page.split(`data-case-study="${id}"`)[1].split('</article>')[0];
+      for (const section of [card, study]) {
+        assert.ok(section.includes(`href="${video}"`));
+        assert.match(section, /Watch video/);
+      }
+    } else {
+      assert.doesNotMatch(card, /https:/);
+    }
     assert.ok(page.includes(`id="project/${id}"`));
   }
 });
@@ -153,7 +163,10 @@ test('demo button appears only when demoLive and a URL are set', () => {
 test('case studies show only documented results with evaluation context', () => {
   for (const p of data.projects) {
     const article = page.split(`data-case-study="${p.id}"`)[1].split('</article>')[0];
-    const count = { 'circuitcoach-ai': 4, 'lankatour-ai': 4, 'dengue-dashboard': 3 }[p.id] ?? 0;
+    const count =
+      { 'circuitcoach-ai': 4, 'lankatour-ai': 4, 'dengue-dashboard': 3, 'warehouse-bot': 3 }[
+        p.id
+      ] ?? 0;
     assert.equal(article.match(/<dd>/g)?.length ?? 0, count, p.id);
     if (count) {
       assert.ok(article.includes(p.evaluationNote ?? 'missing note'));

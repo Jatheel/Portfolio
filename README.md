@@ -1,5 +1,7 @@
 # Mohamed Jatheel — Portfolio
 
+[View the live portfolio at www.jatheelmhd.dev](https://www.jatheelmhd.dev/)
+
 Single-page portfolio showcasing my work in computer vision, machine learning and robotics. A 3D circuit board
 rewires into a neural network as you scroll, and every project shows whether it is
 **Completed**, **Ongoing** or **Planned**.
